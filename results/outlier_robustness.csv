@@ -1,0 +1,4 @@
+Level,n_total,n_outliers,ρ (all),ρ (no outliers),Δρ,Stable?
+Application,387,5,0.841,0.8446,0.0037,Yes
+Package,1199,2,0.913,0.9125,0.0004,Yes
+File,36355,17,0.8242,0.8245,0.0003,Yes

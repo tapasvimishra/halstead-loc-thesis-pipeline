@@ -1,0 +1,4 @@
+Level,n,LOC mean,LOC median,LOC std,Vol mean,Vol median,Vol std,Ratio median,Ratio std,Ratio min,Ratio max
+Application,387,21107.8,3064.0,55361.9,48968.8,7660.4,148380.1,2.093,1.707,0.0,10.195
+Package,1199,6812.9,866.0,29809.0,15805.6,1444.9,80013.9,1.702,2.013,0.0,23.918
+File (class proxy),36355,224.7,100.0,449.9,521.3,70.3,1586.7,0.712,4.54,0.0,778.708

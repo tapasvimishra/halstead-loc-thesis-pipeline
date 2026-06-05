@@ -1,0 +1,182 @@
+full_name,status,clone_error,stars,size_kb
+localstack/localstack,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\localstack__localstack'...
+error: unable to create file localstack-core/localstack/services/stepfunctions/asl/component/state/state_execution/state_map/item_reader/resource_eval/resource_output_transformer/resource",64529,63821
+localstack/localstack,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\localstack__localstack'...
+error: unable to create file localstack-core/localstack/services/stepfunctions/asl/component/state/state_execution/state_map/item_reader/resource_eval/resource_output_transformer/resource",64529,63821
+aiortc/aioquic,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\aiortc__aioquic'...
+remote: Internal Server Error
+fatal: unable to access 'https://github.com/aiortc/aioquic.git/': The requested URL returned error: 500
+",1964,2170
+localstack/localstack,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\localstack__localstack'...
+Updating files:  24% (897/3734)Updating files:  25% (934/3734)Updating files:  26% (971/3734)Updating files:  27% (1009/3734)Updating files:  28% (1046/3734)error: unable to create f",64529,63821
+yehengchen/Object-Detection-and-Tracking,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\yehengchen__Object-Detection-and-Tracking'...
+error: invalid path 'OneStage/yolo/yolo_img/1*DhuOI39lNp6ZrG63h-ioBQ.png'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can ",1952,177287
+doableware/djongo,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\doableware__djongo'...
+error: invalid path 'docs/assets/images/banner-305:85.svg'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git",1940,21078
+HolmesGPT/holmesgpt,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\HolmesGPT__holmesgpt'...
+error: unable to create file tests/llm/fixtures/test_ask_holmes/158_slack_chat_correct_date/execute_prometheus_range_queryDetermine_CPU_throttling_ratio_over_time_for_the_frontend-service_p",1914,62305
+laggykiller/sticker-convert,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\laggykiller__sticker-convert'...
+error: unable to create file src/sticker_convert/ios-message-stickers-template/stickers StickerPackExtension/Stickers.xcstickers/iMessage App Icon.stickersiconset/App-Store-1024x102",500,125545
+PinataFarms/DAD-3DHeads,clone_timeout,timeout after 90s,495,65189
+ansible-collections/community.aws,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\ansible-collections__community.aws'...
+error: unable to create file tests/unit/plugins/modules/placebo_recordings/directconnect_link_aggregation_group/delete_lag_with_connections/directconnect.DescribeVirtualInterf",200,94946
+marcelbinz/Llama-3.1-Centaur-70B,clone_timeout,timeout after 90s,200,11349
+JIA-Lab-research/SA-AutoAug,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\JIA-Lab-research__SA-AutoAug'...
+fatal: unable to access 'https://github.com/JIA-Lab-research/SA-AutoAug.git/': Recv failure: Connection was reset
+",199,5804
+XiaomingX/jobleap-cn-ai-job-search,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\XiaomingX__jobleap-cn-ai-job-search'...
+error: invalid path '精选文章看点/技术面试问题/通用/如何在面试中回答“为什么选择我们公司？"".md'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was ",100,45842
+doableware/djongo,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\doableware__djongo'...
+error: invalid path 'docs/assets/images/banner-305:85.svg'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git",1940,21078
+localstack/localstack,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\localstack__localstack'...
+Updating files:  24% (930/3738)Updating files:  25% (935/3738)Updating files:  26% (972/3738)Updating files:  27% (1010/3738)Updating files:  28% (1047/3738)error: unable to create f",64529,63821
+HolmesGPT/holmesgpt,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\HolmesGPT__holmesgpt'...
+Updating files:  37% (577/1534)Updating files:  38% (583/1534)Updating files:  39% (599/1534)Updating files:  40% (614/1534)Updating files:  41% (629/1534)Updating files:  42% (645/153",1914,62305
+laggykiller/sticker-convert,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\laggykiller__sticker-convert'...
+error: unable to create file src/sticker_convert/ios-message-stickers-template/stickers StickerPackExtension/Stickers.xcstickers/iMessage App Icon.stickersiconset/App-Store-1024x102",500,125545
+yehengchen/Object-Detection-and-Tracking,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\yehengchen__Object-Detection-and-Tracking'...
+error: invalid path 'OneStage/yolo/yolo_img/1*DhuOI39lNp6ZrG63h-ioBQ.png'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can ",1952,177287
+XiaomingX/jobleap-cn-ai-job-search,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\XiaomingX__jobleap-cn-ai-job-search'...
+error: invalid path '精选文章看点/技术面试问题/通用/如何在面试中回答“为什么选择我们公司？"".md'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was ",100,45842
+ansible-collections/community.aws,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\ansible-collections__community.aws'...
+error: unable to create file tests/unit/plugins/modules/placebo_recordings/directconnect_link_aggregation_group/delete_lag_with_connections/directconnect.DescribeVirtualInterf",200,94946
+PinataFarms/DAD-3DHeads,clone_timeout,timeout after 90s,495,65189
+marcelbinz/Llama-3.1-Centaur-70B,clone_timeout,timeout after 90s,200,11349
+IntelLabs/encrypted-computing-sdk,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\IntelLabs__encrypted-computing-sdk'...
+error: unable to create file assembler_tools/hec-assembler-tools/tests/integration_tests/linking_fixtures/bgv_multi_add_add_mul_8192_l1_m2/bgv_multi_add_add_mul_8192_l1_m2_pro",50,44707
+FluidInference/mobius,clone_timeout,timeout after 90s,50,143730
+dptech-corp/Uni-FEP-Benchmarks,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\dptech-corp__Uni-FEP-Benchmarks'...
+error: invalid path 'uni_fep_benchmarks/ChEMBL|ADK|CHEMBL642224/protein.pdb'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect",50,124052
+javvi51/edocr2,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\javvi51__edocr2'...
+error: invalid path 'tests/Aufspannung.PDF:Zone.Identifier'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git s",50,137953
+zfdong-code/MNet,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\zfdong-code__MNet'...
+error: unable to create file MNet_inserted_into_nnUNet/nnUNet/nnunet/experiment_planning/alternative_experiment_planning/target_spacing/experiment_planner_baseline_3DUNet_targetSpacingForAniso",50,8255
+doableware/djongo,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\doableware__djongo'...
+error: invalid path 'docs/assets/images/banner-305:85.svg'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git",1940,21078
+laggykiller/sticker-convert,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\laggykiller__sticker-convert'...
+error: unable to create file src/sticker_convert/ios-message-stickers-template/stickers StickerPackExtension/Stickers.xcstickers/iMessage App Icon.stickersiconset/App-Store-1024x102",500,125545
+localstack/localstack,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\localstack__localstack'...
+Updating files:  21% (822/3738)Updating files:  22% (823/3738)Updating files:  23% (860/3738)Updating files:  24% (898/3738)Updating files:  25% (935/3738)Updating files:  26% (972/3",64529,63821
+HolmesGPT/holmesgpt,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\HolmesGPT__holmesgpt'...
+Updating files:  36% (557/1534)Updating files:  37% (568/1534)Updating files:  38% (583/1534)Updating files:  39% (599/1534)Updating files:  40% (614/1534)Updating files:  41% (629/153",1914,62305
+XiaomingX/jobleap-cn-ai-job-search,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\XiaomingX__jobleap-cn-ai-job-search'...
+error: invalid path '精选文章看点/技术面试问题/通用/如何在面试中回答“为什么选择我们公司？"".md'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was ",100,45842
+yehengchen/Object-Detection-and-Tracking,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\yehengchen__Object-Detection-and-Tracking'...
+error: invalid path 'OneStage/yolo/yolo_img/1*DhuOI39lNp6ZrG63h-ioBQ.png'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can ",1952,177287
+IntelLabs/encrypted-computing-sdk,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\IntelLabs__encrypted-computing-sdk'...
+error: unable to create file assembler_tools/hec-assembler-tools/tests/integration_tests/linking_fixtures/bgv_multi_add_add_mul_8192_l1_m2/bgv_multi_add_add_mul_8192_l1_m2_pro",50,44707
+dptech-corp/Uni-FEP-Benchmarks,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\dptech-corp__Uni-FEP-Benchmarks'...
+error: invalid path 'uni_fep_benchmarks/ChEMBL|ADK|CHEMBL642224/protein.pdb'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect",50,124052
+ansible-collections/community.aws,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\ansible-collections__community.aws'...
+error: unable to create file tests/unit/plugins/modules/placebo_recordings/directconnect_link_aggregation_group/delete_lag_with_connections/directconnect.DescribeVirtualInterf",200,94946
+javvi51/edocr2,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\javvi51__edocr2'...
+error: invalid path 'tests/Aufspannung.PDF:Zone.Identifier'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git s",50,137953
+doableware/djongo,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\doableware__djongo'...
+error: invalid path 'docs/assets/images/banner-305:85.svg'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git",1940,21078
+localstack/localstack,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\localstack__localstack'...
+error: unable to create file localstack-core/localstack/services/stepfunctions/asl/component/state/state_execution/state_map/item_reader/resource_eval/resource_output_transformer/resource",64529,63821
+yehengchen/Object-Detection-and-Tracking,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\yehengchen__Object-Detection-and-Tracking'...
+error: invalid path 'OneStage/yolo/yolo_img/1*DhuOI39lNp6ZrG63h-ioBQ.png'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can ",1952,177287
+laggykiller/sticker-convert,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\laggykiller__sticker-convert'...
+error: unable to create file src/sticker_convert/ios-message-stickers-template/stickers StickerPackExtension/Stickers.xcstickers/iMessage App Icon.stickersiconset/App-Store-1024x102",500,125545
+HolmesGPT/holmesgpt,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\HolmesGPT__holmesgpt'...
+error: unable to create file tests/llm/fixtures/test_ask_holmes/158_slack_chat_correct_date/execute_prometheus_range_queryDetermine_CPU_throttling_ratio_over_time_for_the_frontend-service_p",1914,62305
+XiaomingX/jobleap-cn-ai-job-search,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\XiaomingX__jobleap-cn-ai-job-search'...
+error: invalid path '精选文章看点/技术面试问题/通用/如何在面试中回答“为什么选择我们公司？"".md'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was ",100,45842
+IntelLabs/encrypted-computing-sdk,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\IntelLabs__encrypted-computing-sdk'...
+error: unable to create file assembler_tools/hec-assembler-tools/tests/integration_tests/linking_fixtures/bgv_multi_add_add_mul_8192_l1_m2/bgv_multi_add_add_mul_8192_l1_m2_pro",50,44707
+ansible-collections/community.aws,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\ansible-collections__community.aws'...
+error: unable to create file tests/unit/plugins/modules/placebo_recordings/directconnect_link_aggregation_group/delete_lag_with_connections/directconnect.DescribeVirtualInterf",200,94946
+dptech-corp/Uni-FEP-Benchmarks,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\dptech-corp__Uni-FEP-Benchmarks'...
+error: invalid path 'uni_fep_benchmarks/ChEMBL|ADK|CHEMBL642224/protein.pdb'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect",50,124052
+javvi51/edocr2,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\javvi51__edocr2'...
+error: invalid path 'tests/Aufspannung.PDF:Zone.Identifier'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git s",50,137953
+doableware/djongo,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\doableware__djongo'...
+error: invalid path 'docs/assets/images/banner-305:85.svg'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git",1940,21078
+localstack/localstack,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\localstack__localstack'...
+error: unable to create file localstack-core/localstack/services/stepfunctions/asl/component/state/state_execution/state_map/item_reader/resource_eval/resource_output_transformer/resource",64529,63821
+laggykiller/sticker-convert,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\laggykiller__sticker-convert'...
+error: unable to create file src/sticker_convert/ios-message-stickers-template/stickers StickerPackExtension/Stickers.xcstickers/iMessage App Icon.stickersiconset/App-Store-1024x102",500,125545
+HolmesGPT/holmesgpt,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\HolmesGPT__holmesgpt'...
+Updating files:  56% (871/1540)error: unable to create file tests/llm/fixtures/test_ask_holmes/158_slack_chat_correct_date/execute_prometheus_range_queryDetermine_CPU_throttling_ratio_over",1914,62305
+XiaomingX/jobleap-cn-ai-job-search,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\XiaomingX__jobleap-cn-ai-job-search'...
+error: invalid path '精选文章看点/技术面试问题/通用/如何在面试中回答“为什么选择我们公司？"".md'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was ",100,45842
+yehengchen/Object-Detection-and-Tracking,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\yehengchen__Object-Detection-and-Tracking'...
+error: invalid path 'OneStage/yolo/yolo_img/1*DhuOI39lNp6ZrG63h-ioBQ.png'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can ",1952,177287
+IntelLabs/encrypted-computing-sdk,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\IntelLabs__encrypted-computing-sdk'...
+error: unable to create file assembler_tools/hec-assembler-tools/tests/integration_tests/linking_fixtures/bgv_multi_add_add_mul_8192_l1_m2/bgv_multi_add_add_mul_8192_l1_m2_pro",50,44707
+ansible-collections/community.aws,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\ansible-collections__community.aws'...
+error: unable to create file tests/unit/plugins/modules/placebo_recordings/directconnect_link_aggregation_group/delete_lag_with_connections/directconnect.DescribeVirtualInterf",200,94946
+dptech-corp/Uni-FEP-Benchmarks,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\dptech-corp__Uni-FEP-Benchmarks'...
+error: invalid path 'uni_fep_benchmarks/ChEMBL|ADK|CHEMBL642224/protein.pdb'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect",50,124052
+javvi51/edocr2,clone_failed,"Cloning into 'C:\Users\mishr\OneDrive\Desktop\Python\.venv\thesis_pipeline\repos_work\javvi51__edocr2'...
+error: invalid path 'tests/Aufspannung.PDF:Zone.Identifier'
+fatal: unable to checkout working tree
+warning: Clone succeeded, but checkout failed.
+You can inspect what was checked out with 'git s",50,137953

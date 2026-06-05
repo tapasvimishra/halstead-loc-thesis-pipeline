@@ -1,0 +1,747 @@
+% ============================================================
+%  Chapter 2 --- Theoretical Background
+%  An Empirical Investigation of the Relationship Between
+%  Halstead Program Volume and Lines of Code in
+%  Open-Source Python Projects
+%
+%  Author : Tapasvi Mishra, 315389
+%           Schmalkalden University of Applied Sciences
+%
+%  Usage  : compile standalone (pdflatex + biber) OR
+%           \input{Ch2_T_B} into the main thesis document
+% ============================================================
+
+\documentclass[USenglish,oneside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[big]{dg}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\author[1]{Tapasvi Mishra, 315389}
+\affil[1]{Schmalkalden University of Applied Sciences,
+          E-mail: t.mishra@stud.fh-sm.de}
+
+\title{\huge Chapter 2 --- Theoretical Background\\[0.4em]
+\Large An Empirical Investigation of the Relationship Between\\
+Halstead Program Volume and Lines of Code in Open-Source Python Projects}
+
+\runningtitle{Chapter 2 --- Theoretical Background}
+\journalname{MASTER THESIS}
+\startpage{1}
+
+\maketitle
+
+% -------------------------------------------------------------------
+\section{Chapter 2 --- Theoretical Background
+         \hfill \normalfont\normalsize approx.\ 12 pages}
+\label{sec:ch2}
+% -------------------------------------------------------------------
+
+Two metrics sit at the centre of this study, and both need to be grounded in
+the literature before any empirical comparison is meaningful.
+\hyperref[sec:2.1]{Section~2.1} covers software metrics broadly --- what they
+measure, how they are classified, and what practitioners and researchers use them for.
+\hyperref[sec:2.2]{Section~2.2} examines Lines of Code in detail, from the
+different counting variants to the persistent criticisms in the literature.
+\hyperref[sec:2.3]{Section~2.3} traces the Halstead measures from their origins
+in Halstead's 1977 monograph through to the specific formula for Programme
+Volume and the mixed empirical record it has accumulated.
+Finally, \hyperref[sec:2.4]{Section~2.4} covers the statistical methods used
+in the analysis and explains why each was chosen given the distributional
+properties of the data.
+
+% -------------------------------------------------------------------
+\subsection*{2.1 Software Metrics --- Overview and Purpose}
+\label{sec:2.1}
+% -------------------------------------------------------------------
+
+Fenton and Pfleeger define a software metric as ``a quantitatively expressed
+measure of the degree to which a system, component, or process possesses a given
+attribute'' \cite[p.~33]{fenton1997software}.
+Since that definition was set down, the field has expanded considerably:
+several hundred individual measures now appear in the research literature,
+covering everything from raw source-code size and token counts to the coupling
+between modules and the structural depth of class hierarchies.
+
+The analogy with other engineering disciplines is instructive.
+Civil and electrical engineering have long relied on measurement as the
+foundation for design standards, quality control, and predictive models;
+software engineering has pursued the same goal since at least the 1970s,
+with metrics serving as the primary quantitative tool \cite[p.~691]{zuse1998framework}.
+Without reliable quantitative characterisation of artefacts, principled
+comparisons between projects are impossible, quality trends over time cannot
+be tracked, and effort estimation models lack the empirical inputs they need.
+
+\subsubsection*{Classification of Software Metrics}
+
+Several classification schemes appear in the literature.
+Fenton and Pfleeger \cite[p.~33]{fenton1997software} draw the most fundamental
+boundary between \textbf{product metrics}, which characterise the software
+artefact itself --- the source code, the design documents, or the executable
+binary --- and \textbf{process metrics}, which characterise the activities by
+which software is produced, such as development effort, defect detection rates,
+and test coverage.
+This thesis is concerned exclusively with product metrics, since the empirical
+data are derived from static analysis of source code.
+
+Equally important is the distinction between \textbf{direct} and
+\textbf{indirect} measures \cite[p.~33]{fenton1997software}.
+A direct measure is obtained by observation or counting, without any
+intermediate calculation --- the line count of a source file is the
+obvious example.
+An indirect measure is derived from one or more direct measures by means
+of a formula; Halstead Program Volume ($V = N \cdot \log_2 \eta$, introduced
+in \hyperref[sec:2.3]{Section~2.3}) is the key indirect measure in this study.
+The practical consequence of this distinction is that indirect measures carry
+additional interpretive commitments: every assumption built into the defining
+formula is inherited by the resulting number.
+
+Product metrics are further divided into \textbf{size metrics}, which
+quantify the extent of an artefact by counting tokens, statements, or lines,
+and \textbf{complexity metrics}, which try to capture something about the
+structural or cognitive difficulty of the code --- the convolutedness of its
+control flow, the number of distinct concepts it handles, or the depth of
+its module dependencies.
+Lines of Code falls squarely in the size category.
+Halstead Program Volume occupies a less settled position: it is derived from
+token counts (a size-level input) yet Halstead himself read it as a measure
+of the information content of a programme \cite[p.~19]{halstead1977elements}.
+That reading has never been fully substantiated empirically.
+Whether $V$ carries information about programme structure beyond what the raw
+line count already encodes is an open question --- and the one this thesis
+addresses.
+
+\subsubsection*{The Role of Metrics in Research and Practice}
+
+Metrics have found real application in industrial practice.
+COCOMO \cite[p.~61]{boehm1981software}, the canonical effort estimation model,
+takes LOC-based size estimates as its primary input.
+Complexity metrics inform decisions about which modules to prioritise for
+review and refactoring, and they have been used to build early-warning
+indicators of defect accumulation \cite{mccabe1976complexity}.
+Code review prioritisation, refactoring schedules, and technical debt
+assessments all depend, in practice, on some form of metric data.
+
+The same quantitative orientation runs through empirical software engineering
+research.
+The Mining Software Repositories community has, over the past two decades,
+applied automated metric extraction to large open-source codebases to study
+questions about software quality, developer productivity, and engineering
+practices at a scale that was not feasible with earlier field study methods
+\cite{hassan2008road}.
+The work reported in this thesis sits within that tradition: it uses automated
+static analysis of a collection of Python repositories to gather the metric
+data needed for the empirical comparison.
+
+% -------------------------------------------------------------------
+\subsection*{2.2 Lines of Code (LOC)}
+\label{sec:2.2}
+% -------------------------------------------------------------------
+
+Lines of Code is one of the oldest and most widely used metrics in software
+engineering \cite[p.~7]{jones1986programming}.
+Its intuitive appeal is obvious: a programme that occupies more lines is, in
+some loose sense, larger than one that occupies fewer, and size is a reasonable
+starting point for reasoning about development effort, maintenance burden,
+and defect density.
+Yet despite---or perhaps because of---its ubiquity, LOC has also attracted
+more sustained methodological criticism than almost any other metric.
+A careful treatment of both its strengths and its limitations is therefore
+necessary before it can be used as a credible variable in an empirical study.
+
+\subsubsection*{2.2.1 Definition and Variants}
+\label{sec:2.2.1}
+
+The term ``Lines of Code'' is deceptively simple.
+In practice, several distinct quantities travel under this name, and the
+differences between them can be substantial.
+The principal variants are as follows.
+
+\textbf{Physical Lines of Code} (also written as LOC or SLOC) counts every
+non-empty line in the source file, including comment lines, blank lines
+interspersed within code, and continuation lines of long statements.
+This is the most inclusive count and is the measure used in the present study.
+
+\textbf{Logical Lines of Code} (LLOC) attempts to count individual executable
+statements rather than physical lines, thereby removing the influence of
+formatting conventions such as placing opening braces on their own lines
+or splitting long function calls across multiple lines.
+In Python, where the indentation-based syntax ties structure tightly to
+formatting, the distinction between physical and logical lines is less
+pronounced than in languages like C or Java, but it is not negligible.
+
+\textbf{Comment Lines of Code} (CLOC) and \textbf{Blank Lines of Code} (BLOC)
+are derived counts that are sometimes subtracted from the physical count to
+yield a ``code-only'' measure.
+Different tools and research studies operationalise LOC in different ways,
+which is one of the reasons why cross-study comparisons must be made with care
+\cite[p.~341]{fenton1997software}.
+
+\subsubsection*{2.2.2 Measurement Using \texttt{radon}}
+\label{sec:2.2.2}
+
+For this thesis, physical LOC is measured using the \texttt{radon} library,
+a mature open-source Python package for static code analysis \cite{radon2014}.
+The \texttt{radon.raw} module provides a function \texttt{analyze()} that
+accepts the source text of a Python file and returns a named tuple containing
+a breakdown of all line-count variants.
+Specifically, \texttt{analyze().loc} yields the total number of physical lines
+in the file, including comments and blank lines, whilst
+\texttt{analyze().lloc} yields the logical line count.
+The operationalisation choices for this study --- including the justification
+for selecting physical LOC over the logical-line alternative --- are
+documented in Chapter~4.
+
+% MOVED TO CH4: operationalisation justification belongs in Ch4 (Methodology), not Ch2 (Theory).
+% TODO: move to Ch4 --- Operationalisation
+% Physical LOC was chosen as the operationalisation for this study for two reasons.
+% First, it is the most straightforward and least ambiguous count: it requires no
+% judgement about what constitutes an ``executable statement,'' and its value is
+% invariant under different interpretations of the Python grammar.
+% Second, it aligns with the operationalisation used in many of the large-scale
+% empirical studies reviewed in Chapter~3, which facilitates comparison.
+% Throughout this thesis, the abbreviation LOC refers unambiguously to physical
+% Lines of Code as computed by \texttt{radon.raw.analyze().loc} unless otherwise
+% stated.
+
+\subsubsection*{2.2.3 Advantages of LOC as a Size Metric}
+\label{sec:2.2.3}
+
+Several properties make LOC a practically attractive size measure.
+
+\textit{Language independence.}
+With appropriate tooling, LOC can be computed for source code in virtually any
+programming language, making it one of the few metrics that permits
+cross-language comparisons \cite[p.~7]{jones1986programming}.
+
+\textit{Accessibility and reproducibility.}
+Unlike many indirect metrics, physical LOC requires no expertise to interpret:
+a practitioner examining a repository for the first time can immediately
+relate a line count to their experience of how large a given codebase feels.
+For the same reason, it is highly reproducible: two independent tools applied
+to the same file will, in general, produce identical counts.
+
+\textit{Empirical grounding.}
+Decades of empirical research have established correlations between LOC and
+development effort, defect count, and maintenance cost, lending the metric
+a degree of predictive validity that newer measures have yet to accumulate
+\cite[p.~61]{boehm1981software}\cite[p.~341]{fenton1997software}.
+
+\subsubsection*{2.2.4 Limitations and Criticisms}
+\label{sec:2.2.4}
+
+The criticisms of LOC as a metric are well documented in the literature
+\cite[p.~341]{fenton1997software}\cite[p.~7]{jones1986programming}.
+
+The most fundamental objection is that LOC conflates the size of a programme
+with the size of its \textit{representation}.
+A single line of idiomatic Python may accomplish as much computational work
+as ten lines of verbose Java, yet both contribute equally to their respective
+LOC counts.
+This representational dependence means that raw LOC figures are not meaningfully
+comparable across languages, programming styles, or periods of a project's
+history during which the team's conventions may have shifted.
+
+A second concern is that LOC is sensitive to decisions that have little bearing
+on the functional content of a programme.
+The choice between placing a conditional expression on one line or three, the
+use of list comprehensions versus explicit loops, and the density of inline
+documentation all affect LOC without necessarily affecting behaviour or
+complexity.
+In Python, the availability of expressive language features---generators,
+decorators, comprehensions---means that the range of idiomatic LOC counts for
+a given algorithm is particularly wide.
+
+A third limitation is that LOC is a static, aggregate measure that provides
+no structural information.
+It cannot distinguish a programme that consists of a single monolithic function
+from one of equal line count that is decomposed into dozens of well-named,
+single-purpose procedures.
+For questions about maintainability, testability, and cognitive complexity,
+this structural blindness is a serious shortcoming.
+
+None of these objections invalidates LOC as a measure --- they do, however,
+place clear bounds on what it can and cannot tell us.
+Its simplicity and ubiquity give it a durability that more elaborate metrics
+have rarely matched, and it remains the natural baseline against which any
+proposed alternative must be assessed.
+A metric that claims to capture something LOC misses must at minimum show that
+it is not simply a complicated re-expression of the line count it purports to
+complement.
+Whether Halstead Program Volume clears that bar is what the empirical work in
+this thesis attempts to determine.
+
+% -------------------------------------------------------------------
+\subsection*{2.3 Halstead Complexity Measures}
+\label{sec:2.3}
+% -------------------------------------------------------------------
+
+\subsubsection*{2.3.1 Historical Background}
+\label{sec:2.3.1}
+
+In 1977, Maurice Howard Halstead published \textit{Elements of Software Science}
+\cite[p.~19]{halstead1977elements}, a monograph that proposed a self-contained
+theoretical framework for the quantitative characterisation of computer
+programmes.
+Halstead's ambition was considerable: he sought to derive, from first principles
+grounded in information theory and psychology, a set of measures that would
+predict not only the size and effort of programming tasks but also their
+cognitive difficulty and the rate at which programmers could be expected to
+introduce errors.
+
+The theoretical foundation of Halstead's framework is the view that a
+programme can be understood as a sequence of tokens drawn from two disjoint
+alphabets: \textit{operators}, which perform actions, and \textit{operands},
+which represent the objects on which actions are performed.
+By counting the distinct and total occurrences of each type of token,
+Halstead argued that fundamental properties of the programme could be
+derived analytically, much as physical quantities can be derived from
+elementary measurements in other sciences.
+
+Whilst the theoretical ambitions of the framework have been subject to
+considerable scrutiny over the decades since its publication---as discussed
+in \hyperref[sec:2.3.5]{Section~2.3.5}---the Halstead measures have remained in active use in both
+research and industrial settings, in part because they are straightforward to
+compute automatically and in part because empirical studies have found them
+to carry predictive value for effort and defect outcomes \cite{koten2007application}.
+
+\subsubsection*{2.3.2 Core Concepts: Operators and Operands}
+\label{sec:2.3.2}
+
+The Halstead framework begins with four primitive counts derived from the
+token stream of a programme:
+
+\begin{itemize}[leftmargin=2.5em]
+  \item $\eta_1$ --- the number of \textbf{distinct operators} in the programme.
+        In Python, operators include arithmetic symbols (\texttt{+}, \texttt{-},
+        \texttt{*}, \texttt{//}), comparison operators (\texttt{==}, \texttt{!=},
+        \texttt{<}), logical keywords (\texttt{and}, \texttt{or}, \texttt{not}),
+        statement-level constructs (\texttt{if}, \texttt{while}, \texttt{for},
+        \texttt{return}, \texttt{def}), and delimiters such as parentheses and
+        commas when they serve a syntactic function.
+
+  \item $N_1$ --- the \textbf{total number of operator occurrences} (the sum
+        of the usage counts of all operators, including repeated uses of the
+        same operator).
+
+  \item $\eta_2$ --- the number of \textbf{distinct operands} in the programme.
+        Operands are the literals (numeric constants, string literals, boolean
+        values) and identifiers (variable names, function names, class names,
+        attribute names) that appear as the subjects or objects of operator
+        actions.
+
+  \item $N_2$ --- the \textbf{total number of operand occurrences}, again
+        counting each use individually.
+\end{itemize}
+
+From these four primitives, two aggregate quantities are derived:
+
+\begin{equation}
+  \eta = \eta_1 + \eta_2 \qquad \text{(programme vocabulary)}
+\end{equation}
+
+\begin{equation}
+  N = N_1 + N_2 \qquad \text{(programme length)}
+\end{equation}
+
+where $\eta$ is referred to as the \textbf{programme vocabulary}---the number
+of unique tokens of either type---and $N$ is the \textbf{programme length}---
+the total number of token occurrences.
+
+To illustrate the distinction, consider the following Python function:
+
+\begin{verbatim}
+def factorial(n):
+    if n <= 1:
+        return 1
+    return n * factorial(n - 1)
+\end{verbatim}
+
+In this example, the distinct operators include \texttt{def}, \texttt{if},
+\texttt{<=}, \texttt{return}, \texttt{*}, and \texttt{-}, whilst the distinct
+operands include \texttt{factorial}, \texttt{n}, and the literal \texttt{1}.
+The operator \texttt{return} appears twice ($N_1$ count increases accordingly),
+and the operand \texttt{n} appears three times ($N_2$ count increases accordingly).
+Counting all occurrences yields the programme length $N$, whilst counting
+unique types yields the vocabulary $\eta$.
+
+\subsubsection*{2.3.3 Halstead Program Volume: Formula and Interpretation}
+\label{sec:2.3.3}
+
+The measure of central interest in this thesis is the \textbf{Halstead Program
+Volume}, denoted $V$ and defined as:
+
+\begin{equation}
+  V = N \cdot \log_2 \eta
+\end{equation}
+
+The intuition behind this formula is drawn from information theory.
+If the programme vocabulary contains $\eta$ unique tokens, then the minimum
+number of bits required to encode a single token unambiguously (assuming a
+uniform distribution) is $\log_2 \eta$.
+Multiplying by $N$---the total number of tokens that must be transmitted---
+gives the total number of bits in the programme, or, in Halstead's
+terminology, its \textit{volume} in ``mental comparisons.''
+Halstead interpreted $V$ as a measure of the ``size of the implementation''
+in an information-theoretic sense: it captures both how many times the
+programme speaks (its length $N$) and how large its vocabulary must be
+(encoded in $\log_2 \eta$).
+
+An important property of the volume measure is that it is sensitive to
+both the diversity and the repetitiveness of the token stream.
+A programme that uses many distinct tokens will have a large vocabulary
+$\eta$ and hence a large $\log_2 \eta$ multiplier, even if its total length
+$N$ is modest.
+Conversely, a programme that repeats a small vocabulary many times will
+accumulate volume primarily through its length.
+This dual sensitivity is what Halstead argued made $V$ a more informative
+size measure than raw token count alone.
+
+In addition to the programme volume, Halstead's framework defines several
+derived measures, of which the most commonly cited are:
+
+\begin{itemize}[leftmargin=2.5em]
+  \item \textbf{Programme Difficulty}: $D = \dfrac{\eta_1}{2} \cdot \dfrac{N_2}{\eta_2}$,
+        which estimates how difficult the programme is to write correctly.
+  \item \textbf{Programming Effort}: $E = D \cdot V$, intended as a proxy for
+        the total cognitive work required to understand and implement the programme.
+  \item \textbf{Estimated Programme Length}: $\hat{N} = \eta_1 \log_2 \eta_1 + \eta_2 \log_2 \eta_2$,
+        a theoretical prediction of $N$ that Halstead claimed would closely
+        track the observed length for well-structured programmes.
+\end{itemize}
+
+For this thesis, only Programme Volume is analysed as the dependent variable,
+as it is the most directly size-related of the Halstead measures and hence
+the most appropriate counterpart to LOC in a metric comparison study.
+The broader set of Halstead measures is mentioned here for completeness and
+will be revisited in the context of future work (Section~7.2).
+
+\subsubsection*{2.3.4 Measurement Using \texttt{radon}}
+\label{sec:2.3.4}
+
+In this thesis, Halstead Program Volume is computed using the \texttt{radon}
+library's \texttt{metrics} module \cite{radon2014}.
+The function \texttt{h\_visit(source)} accepts the raw source text of a Python
+file and returns a \texttt{HalsteadReport} object whose \texttt{total} attribute
+contains aggregate statistics for the entire file.
+The relevant field is \texttt{total.volume}, which corresponds directly to $V$
+as defined above.
+
+% MOVED TO CH4: timeout design and concurrent.futures implementation are pipeline
+% details belonging in Ch4 (Methodology --- Pipeline Design), not Ch2 (Theory).
+% TODO: move to Ch4 --- Pipeline
+% The computation of Halstead measures is more algorithmically intensive than
+% raw line counting, and in practice the \texttt{h\_visit()} function can take a
+% disproportionate amount of time on files that contain complex expressions,
+% deeply nested comprehensions, or very long strings of chained method calls.
+% To prevent individual files from blocking the extraction pipeline, a per-file
+% execution timeout of five seconds was enforced using Python's
+% \texttt{concurrent.futures} module.
+% Files for which \texttt{h\_visit()} did not return within this window were
+% assigned a volume of zero and flagged in the output, ensuring that the
+% pipeline remained livelock-free whilst still recording the existence of
+% problematic files for downstream quality checks.
+%
+% The choice of five seconds as the timeout threshold reflects a balance
+% between completeness and throughput.
+% Preliminary experiments with the pipeline showed that the vast majority of
+% files---including those with several hundred lines of code---complete in
+% well under one second.
+% Files that require more than five seconds typically exhibit unusual
+% structural properties (such as auto-generated lookup tables or machine-generated
+% test fixtures) that are themselves likely to produce atypical metric values;
+% their exclusion therefore reduces noise rather than introducing bias.
+
+\subsubsection*{2.3.5 Critique of Halstead Metrics}
+\label{sec:2.3.5}
+
+The publication of Halstead's monograph prompted a sustained wave of empirical
+scrutiny that has produced a mixed picture.
+The most thorough and widely cited critique is that of Shepperd and Ince
+\cite{shepperd1994critique}, who subjected the theoretical foundations of
+the Halstead measures to systematic examination and identified three areas of
+weakness.
+
+The definitional boundary between ``operator'' and ``operand'' is the most
+immediate problem.
+Different tools tokenise the same programme in different ways --- some treat
+a function call as a single operator, others decompose it into the function
+name (operand) and the parentheses (operators) --- so values of $\eta_1$,
+$\eta_2$, and by extension $V$ are not directly comparable across
+implementations \cite{shepperd1994critique}.
+This ambiguity is present in Halstead's original text and was never resolved.
+
+More damaging for the present study is the finding that several Halstead
+measures are highly correlated with one another and, critically, with LOC.
+Smith \cite{smith1982critique} showed in an earlier study that Programme
+Length $N$ is essentially a linear function of LOC, and Shepperd and Ince
+\cite{shepperd1994critique} extended that finding to Volume $V$, concluding
+that the vocabulary-weighted formulation adds little predictive power over
+the raw count.
+If confirmed in the present dataset, this would mean that $V$ is effectively
+a rescaling of LOC rather than an independent characterisation of complexity.
+
+The third weakness concerns the psychological and information-theoretic
+foundations of the framework.
+Halstead's claims about mental comparisons and expected programming effort
+were never validated by independent cognitive studies; the theoretical
+apparatus appears to have been constructed largely to explain correlations
+that were already observed, rather than to predict new ones
+\cite{shepperd1994critique}.
+
+Taken together, these findings do not make the Halstead measures useless,
+but they caution against treating the theoretical interpretations at face value.
+In this study, Programme Volume is treated as an empirically defined quantity
+whose relationship with LOC is to be examined without presupposing either
+its theoretical status or its independence.
+Whether $V$ carries information beyond LOC is answered through data.
+
+% -------------------------------------------------------------------
+\subsection*{2.4 Statistical Methods Used in This Study}
+\label{sec:2.4}
+% -------------------------------------------------------------------
+
+The statistical approach taken in this thesis was shaped by the properties
+of the data rather than by convention.
+Both LOC and Halstead Volume distributions are heavily right-skewed, span
+multiple orders of magnitude, and, as the normality tests in
+\hyperref[sec:2.4.1]{Section~2.4.1} confirm, cannot be treated as normal.
+The subsections below introduce each statistical method in turn and explain
+what drove its selection.
+
+\subsubsection*{2.4.1 Normality Testing}
+\label{sec:2.4.1}
+
+The choice between parametric and non-parametric inferential methods depends
+critically on whether the data follow a normal distribution.
+Before any correlation analysis is conducted, therefore, normality is assessed
+formally using two complementary tests.
+
+\textbf{The Shapiro-Wilk test} \cite{shapiro1965analysis} evaluates the null
+hypothesis that the sample was drawn from a normally distributed population.
+It is based on the $W$ statistic, which measures the degree to which the
+order statistics of the sample deviate from the linear pattern expected under
+normality.
+The test is widely regarded as having superior power against a broad range
+of non-normal alternatives, particularly for small to moderate sample sizes
+($n \leq 5{,}000$) \cite{razali2011power}.
+In this study, Shapiro-Wilk is applied to the application-level and
+package-level distributions, where sample sizes fall within this range.
+
+\textbf{The D'Agostino K\textsuperscript{2} test} \cite{dagostino1971omnibus}
+combines tests of skewness and kurtosis into a single omnibus statistic that
+asymptotically follows a chi-squared distribution with two degrees of freedom.
+It is more appropriate for large samples because the Shapiro-Wilk test
+becomes computationally intensive and loses discriminatory precision at very
+high $n$.
+The D'Agostino test is therefore applied to the file-level distribution,
+which contains over 36{,}000 observations.
+
+For both tests, a significance level of $\alpha = 0.05$ is used throughout.
+As will be seen in the results chapter, all three distributions---at file,
+package, and application level---are found to be non-normal, which has a
+direct bearing on the selection of the primary correlation statistic.
+
+\subsubsection*{2.4.2 Pearson Correlation Coefficient}
+\label{sec:2.4.2}
+
+The Pearson product-moment correlation coefficient $r$ measures the strength
+and direction of the linear association between two continuous variables $X$
+and $Y$ \cite{pearson1895notes}:
+
+\begin{equation}
+  r = \frac{\sum_{i=1}^{n}(x_i - \bar{x})(y_i - \bar{y})}
+           {\sqrt{\sum_{i=1}^{n}(x_i - \bar{x})^2 \cdot
+                  \sum_{i=1}^{n}(y_i - \bar{y})^2}}
+\end{equation}
+
+The value of $r$ lies in $[-1, 1]$, with values close to $\pm 1$ indicating
+a strong linear relationship and values close to zero indicating the absence
+of a linear trend.
+A key assumption of the Pearson coefficient is that both variables are at
+least approximately normally distributed and that the relationship between
+them is linear \cite{cohen1992power}.
+
+Given the strongly skewed, non-normal character of both LOC and Halstead Volume
+distributions in this study, the Pearson coefficient is reported as a
+supplementary measure rather than the primary one.
+Its value is informative in the log-transformed space---where the distributions
+are considerably more symmetric---and it enables comparison with prior work
+that has reported Pearson correlations.
+However, the conclusions of this thesis rest on the Spearman rank correlation
+described below.
+
+\subsubsection*{2.4.3 Spearman Rank Correlation}
+\label{sec:2.4.3}
+
+The Spearman rank correlation coefficient $\rho$ is a non-parametric measure
+of the monotonic association between two variables \cite{spearman1904proof}.
+It is computed by replacing the raw observations with their ranks and then
+applying the Pearson formula to the ranked data:
+
+\begin{equation}
+  \rho = 1 - \frac{6 \sum_{i=1}^{n} d_i^2}{n(n^2 - 1)}
+\end{equation}
+
+where $d_i = \text{rank}(x_i) - \text{rank}(y_i)$ is the difference between
+the rank of observation $i$ in the two variables.
+(The formula above assumes no ties; \texttt{scipy.stats.spearmanr} uses the
+more general rank-difference formulation that handles ties correctly.)
+
+Spearman's $\rho$ makes no distributional assumptions: it only requires that
+the relationship between the two variables be monotonic---that higher values
+of one tend to be associated with higher values of the other, regardless of
+whether that tendency is linear.
+This makes it the appropriate primary statistic in a study where the data
+are heavily right-skewed, span multiple orders of magnitude, and violate the
+normality assumption required for valid inference based on Pearson's $r$
+\cite{spearman1904proof}.
+
+In this thesis, Spearman's $\rho$ is the primary measure of association at
+all three aggregation levels.
+Statistical significance is assessed using the two-tailed $p$-value provided
+by \texttt{scipy.stats.spearmanr}, with $\alpha = 0.05$ as the rejection
+threshold.
+
+\subsubsection*{2.4.4 Bootstrap Confidence Intervals}
+\label{sec:2.4.4}
+
+Point estimates of correlation coefficients are of limited inferential value
+without accompanying uncertainty quantification.
+For the Pearson coefficient, confidence intervals are constructed using the
+non-parametric percentile bootstrap \cite{efron1979bootstrap}, which avoids
+the distributional assumptions embedded in Fisher's $z$-transform and is
+therefore better suited to the non-normal distributions present here.
+
+The bootstrap procedure \cite{efron1979bootstrap} works as follows.
+From the observed sample of $n$ (LOC, Volume) pairs, $B$ bootstrap replicates
+are drawn with replacement, each of size $n$.
+For each replicate, the Pearson correlation is computed.
+The resulting distribution of $B$ replicate statistics approximates the
+sampling distribution of the estimator, and the 2.5th and 97.5th percentiles
+of this distribution define the 95\,\% confidence interval.
+
+In this study, $B = 5{,}000$ bootstrap replicates are used, with a random
+seed of 42 set for reproducibility.
+A minimum of 1{,}000 replicates is generally considered sufficient for
+percentile intervals \cite{efron1979bootstrap}; the choice of 5{,}000
+provides a margin of stability that is appropriate given the large and
+potentially influential sample sizes involved.
+
+\subsubsection*{2.4.5 Power-Law Regression via Log-Log OLS}
+\label{sec:2.4.5}
+
+The relationship between LOC and Halstead Volume is expected on theoretical
+grounds to follow a power law of the form:
+
+\begin{equation}
+  V = \alpha \cdot \text{LOC}^{\beta}
+\end{equation}
+
+This form is suggested both by the information-theoretic derivation of $V$
+and by the broad empirical observation that many relationships between
+software size metrics scale non-linearly \cite{louridas2008power}.
+The exponent $\beta$ has a natural interpretation: values close to 1 indicate
+near-linear scaling (volume grows in proportion to code size), values greater
+than 1 indicate super-linear scaling (complexity density increases as the
+codebase grows), and values less than 1 indicate sub-linear scaling.
+
+Taking the logarithm of both sides linearises the power law:
+
+\begin{equation}
+  \ln V = \ln \alpha + \beta \cdot \ln \text{LOC}
+\end{equation}
+
+The exponent $\beta$ can therefore be estimated as the slope coefficient of
+an Ordinary Least Squares (OLS) regression of $\ln V$ on $\ln \text{LOC}$.
+This log-log OLS approach is the standard method for fitting power-law models
+to empirical data \cite{clauset2009power}.
+The computational implementation of this regression---including the choice
+of software library and the derivation of confidence intervals for
+$\beta$---is detailed in Chapter~4.
+% MOVED TO CH4: implementation details belong in Ch4 (Methodology --- Statistical Implementation).
+% TODO: move to Ch4 --- Statistical Implementation
+% and is implemented here using
+% \texttt{scipy.stats.linregress} on log-transformed (base $e$) observations.
+%
+% The coefficient of determination $R^2$ of the log-log regression is reported
+% as a measure of how well the power-law model accounts for the variance in
+% log-transformed volume.
+% Confidence intervals for $\beta$ are derived from the standard error of the
+% OLS slope, using the assumption of normally distributed residuals in
+% log-space, which is considerably more tenable than in the original scale.
+
+\subsubsection*{2.4.6 Outlier Detection Using Z-Scores on Log-Transformed Data}
+\label{sec:2.4.6}
+
+Outliers are observations that lie so far from the bulk of the data that they
+may exert a disproportionate influence on summary statistics, particularly
+on the Pearson correlation coefficient and the OLS regression slope.
+Identifying and characterising outliers is therefore an important step in
+ensuring the robustness of the empirical findings.
+
+In this study, outlier detection is performed on log-transformed data, because
+the raw distributions span several orders of magnitude and exhibit severe
+positive skewness.
+On the log scale, the data are considerably more symmetric and approximately
+bell-shaped, making z-scores a reasonable basis for flagging extreme
+observations.
+
+The z-score of observation $i$ in the log-transformed LOC variable is:
+
+\begin{equation}
+  z_i = \frac{\ln(\text{LOC}_i) - \mu_{\ln}}{\sigma_{\ln}}
+\end{equation}
+
+where $\mu_{\ln}$ and $\sigma_{\ln}$ are the mean and standard deviation of
+all log-transformed LOC values.
+An analogous score is computed for log-transformed Volume.
+An observation is flagged as an outlier if the absolute value of either score
+exceeds a threshold of $|z| > 3.0$, which corresponds approximately to the
+0.27\,\% tail of the standard normal distribution.
+
+The robustness of the reported correlations is assessed by comparing the
+Spearman $\rho$ computed on the full dataset with the $\rho$ computed after
+removing flagged outliers.
+A change in $\rho$ of less than $0.01$ in absolute terms is taken as evidence
+that the reported correlation is not materially sensitive to the presence of
+extreme observations.
+
+% -------------------------------------------------------------------
+\section*{Summary}
+% -------------------------------------------------------------------
+
+Three threads run through this chapter.
+The first concerns what LOC actually measures: a count of physical lines is
+conceptually simple, computationally reproducible, and empirically grounded
+in decades of effort estimation research, but it is insensitive to programme
+structure and can be pulled in different directions by stylistic choices.
+The second concerns Halstead Program Volume: the formula $V = N \cdot \log_2 \eta$
+combines token count and vocabulary breadth in a way that Halstead intended
+as an information-theoretic size measure, though the cognitive claims he
+built on top of that formula remain contested, and the correlation with LOC
+found in earlier studies is substantial enough that the independence of $V$
+cannot be assumed.
+The third concerns the statistical methods: because both distributions are
+strongly right-skewed and non-normal, Spearman's $\rho$ serves as the
+primary correlation measure, with Pearson's $r$ and the log-log power-law
+regression providing supporting evidence and enabling comparison with prior
+work.
+Chapter~3 examines what earlier studies have found when comparing these
+metrics, which sets up the specific hypotheses that guide the empirical work.
+
+% -------------------------------------------------------------------
+\printbibliography
+% -------------------------------------------------------------------
+
+\end{document}

@@ -1,0 +1,26 @@
+# ── Cloned repositories (temp work directory, 1.8 GB) ────────────────────────
+repos_work/
+
+# ── Python bytecode ───────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# ── Logs (regenerable, not thesis artefacts) ──────────────────────────────────
+logs/
+
+# ── OS / editor noise ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# ── Virtual environments (if someone accidentally runs venv here) ─────────────
+venv/
+.venv/
+env/
+
+# ── Secrets (never commit tokens) ────────────────────────────────────────────
+.env
+secrets.py

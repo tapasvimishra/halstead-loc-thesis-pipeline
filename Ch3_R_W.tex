@@ -1,0 +1,514 @@
+% ============================================================
+%  Chapter 3 --- Related Work
+%  An Empirical Investigation of the Relationship Between
+%  Halstead Program Volume and Lines of Code in
+%  Open-Source Python Projects
+%
+%  Author : Tapasvi Mishra, 315389
+%           Schmalkalden University of Applied Sciences
+%
+%  Usage  : compile standalone (pdflatex + biber) OR
+%           \input{Ch3_R_W} into the main thesis document
+% ============================================================
+
+\documentclass[USenglish,oneside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[big]{dg}
+\usepackage{enumitem}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[backend=biber,style=numeric,sorting=none]{biblatex}
+\addbibresource{references.bib}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\begin{document}
+
+\author[1]{Tapasvi Mishra, 315389}
+\affil[1]{Schmalkalden University of Applied Sciences,
+          E-mail: t.mishra@stud.fh-sm.de}
+
+\title{\huge Chapter 3 --- Related Work\\[0.4em]
+\Large An Empirical Investigation of the Relationship Between\\
+Halstead Program Volume and Lines of Code in Open-Source Python Projects}
+
+\runningtitle{Chapter 3 --- Related Work}
+\journalname{MASTER THESIS}
+\startpage{1}
+
+\maketitle
+
+% -------------------------------------------------------------------
+\setcounter{section}{2}
+\section{Chapter 3 --- Related Work
+         \hfill \normalfont\normalsize approx.\ 8 pages}
+\label{sec:ch3}
+% -------------------------------------------------------------------
+
+The empirical questions posed in this thesis do not emerge in isolation:
+several decades of software metrics research have explored related ground,
+with results that partly support and partly complicate what one might expect.
+\hyperref[sec:3.1]{Section~3.1} traces the empirical validation history of
+Halstead's software science from its earliest tests in the late 1970s through
+more recent reassessments.
+\hyperref[sec:3.2]{Section~3.2} examines the role that Lines of Code has
+played as a baseline metric in effort estimation, quality prediction, and
+comparative metric studies.
+\hyperref[sec:3.3]{Section~3.3} looks at comparative studies that have tested
+whether complexity metrics carry information beyond LOC.
+\hyperref[sec:3.4]{Section~3.4} covers the Mining Software Repositories
+tradition, whose methods this thesis adopts, and identifies quality
+considerations specific to GitHub-based datasets.
+\hyperref[sec:3.5]{Section~3.5} reviews evidence for power-law behaviour in
+software artefacts, which motivates the log-linear regression model used here.
+\hyperref[sec:3.6]{Section~3.6} then draws these threads together, identifies
+what remains unresolved, and explains how the present study contributes.
+
+% -------------------------------------------------------------------
+\subsection*{3.1 Empirical Validation of Halstead's Software Science}
+\label{sec:3.1}
+% -------------------------------------------------------------------
+
+Halstead's software science \cite[p.~19]{halstead1977elements} drew immediate
+empirical attention when it appeared in 1977, and the decades that followed
+produced a scattered but instructive body of evidence --- much of it supportive
+in narrow conditions, much of it critical in ways that still matter for how
+the framework should be used.
+
+Early tests concentrated on the effort formula $E = V / L$ and its ability to
+predict observed coding times in controlled experiments.
+Studies using student programmers and industrial FORTRAN code reported
+moderate-to-strong correlations between predicted and actual effort, lending
+the theory initial credibility.
+These findings now have to be read cautiously: sample sizes were typically
+small, the language scope was narrow, and statistical significance was rarely
+reported in the form that would be expected today.
+
+Smith \cite{smith1982critique} conducted an empirical investigation comparing
+Halstead's software science metrics with McCabe's cyclomatic complexity
+across a set of FORTRAN and PL/I programs, finding that the two families of
+metrics, despite measuring ostensibly different properties, were themselves
+strongly correlated.
+The finding pointed to a question that has run through the metrics literature
+ever since: when distinct complexity metrics rank programmes in much the same
+order, are they measuring genuinely different properties, or are they all,
+in varying ways, proxies for the same underlying attribute --- program size?
+
+Shepperd and Ince \cite{shepperd1994critique} gave the most thorough critical
+assessment of the Halstead framework.
+Their examination of the theoretical foundations, the operationalisation, and
+the empirical record exposed three distinct weaknesses.
+
+The definitional problem is the most immediate: operator and operand are
+language-dependent categories, and Halstead's original counting rules leave
+enough ambiguity that different tools produce different values for the same
+source file.
+
+The theoretical problem runs deeper.
+Halstead built his effort and volume formulae on the premise that programme
+text behaves like a communication channel in Shannon's sense, but the analogy
+does not hold rigorously: Shannon entropy assumes uniform token probabilities
+and independence between tokens, conditions that natural source code violates.
+
+The methodological problem compounded both of these: most validation studies
+at the time confounded Volume with programme length $N$, making it impossible
+to determine whether any predictive power resided in the
+information-theoretic transformation or merely in the raw token count.
+Shepperd and Ince acknowledged that Volume remains usable as an empirical
+size measure, but only if its theoretical claims are set aside and its
+relationship to other metrics is tested rather than assumed.
+
+More recent work has continued to find practical utility in Halstead metrics
+without accepting their theoretical underpinning uncritically.
+Koten and Gray \cite{koten2007application} applied Bayesian network modelling
+to predict object-oriented design maintainability, incorporating Halstead
+metrics alongside Chidamber--Kemerer measures as feature inputs.
+Their results indicated that Halstead Volume contributes predictive information
+that is not fully subsumed by the structural OO metrics, suggesting that it
+captures at least some aspect of program complexity that is orthogonal to
+class-level coupling and inheritance measures.
+
+A persistent challenge in applying Halstead's metrics consistently across studies
+is the ambiguity in how operators and operands are counted.
+Halstead defined operators as tokens that act upon data and operands as tokens
+that represent data, but this distinction does not map cleanly onto the syntactic
+structures of modern, high-level programming languages.
+In dynamically typed, multi-paradigm languages, constructs such as list
+comprehensions, generator expressions, keyword arguments, and decorators do
+not have clear analogues in the procedural languages for which the original
+counting rules were designed, and the same syntactic token may function as
+an operator in one context and an operand in another.
+The consequence is that different tools implementing Halstead's definitions
+can produce systematically different Volume values for the same source file,
+a point noted in empirical comparisons of Halstead tool implementations
+\cite{shepperd1994critique}.
+This operationalisation sensitivity is one reason why results from studies
+conducted in C or FORTRAN cannot be assumed to generalise to Python, and it
+directly motivates the requirement for a single, consistently defined extraction
+tool and explicit documentation of the counting rules adopted.
+
+Across these studies, one pattern holds: the theoretical framework has not
+survived scrutiny, but Volume itself has proved more durable than its
+theoretical scaffolding.
+It continues to correlate with effort, defect density, and maintainability
+across a range of studies, which justifies continued empirical attention.
+What the literature has not settled is how much of that utility is genuinely
+independent of program size as measured by LOC --- the question this thesis
+addresses directly.
+
+% -------------------------------------------------------------------
+\subsection*{3.2 Lines of Code in Empirical Software Engineering}
+\label{sec:3.2}
+% -------------------------------------------------------------------
+
+No metric in the software engineering literature has been both as heavily
+criticised and as persistently used as Lines of Code
+\cite[p.~341]{fenton1997software}.
+Its durability has little to do with theoretical elegance --- the criticisms
+reviewed in Section~2.2.4 are well founded --- but a great deal to do with
+its universality, transparency, and ease of automated collection.
+
+LOC's role as a primary predictor of development effort was established
+through the COCOMO family of models proposed by Boehm
+\cite[p.~61]{boehm1981software}.
+In COCOMO, thousands of delivered source instructions (KDSI) --- effectively
+a variant of physical LOC --- serve as the primary input to effort and
+schedule estimation equations calibrated against industrial project data.
+Although subsequent versions of COCOMO introduced function points and other
+size surrogates, LOC remained the dominant input throughout the 1980s and
+1990s and continues to be used in industrial estimation practice today.
+
+Jones \cite[p.~7]{jones1986programming} examined programming productivity
+across a large portfolio of industrial projects, using LOC per staff-month
+as the core productivity metric.
+His analysis highlighted the strong sensitivity of LOC counts to programming
+language, development style, and counting conventions, and he advocated for
+standardised counting rules to enable cross-project comparisons.
+This observation --- that LOC is straightforward to define yet surprisingly
+difficult to count consistently --- anticipates the operationalisation
+considerations discussed in Chapter~4.
+
+Fenton and Pfleeger \cite[p.~341]{fenton1997software} provide the most
+comprehensive treatment of the LOC metric in the software metrics literature.
+They distinguish between physical LOC (total line count including blank lines
+and comments), logical LOC (count of executable statements), and various
+intermediate definitions, arguing that the choice of variant must be made
+explicit and justified before any metric study can be meaningfully interpreted
+or replicated.
+Their analysis of the empirical literature reveals that reported correlations
+between LOC and quality or effort attributes are sensitive to the counting
+variant used, which partly explains the inconsistency of findings across
+studies.
+A related point concerns the level of aggregation: LOC at the function level,
+the file level, and the system level each correlates differently with quality
+attributes, and aggregation is rarely examined systematically across multiple
+granularities in the same study.
+
+The persistent use of LOC as a benchmark is partly a consequence of its role
+as the denominator against which other metrics are compared.
+When a new metric is proposed --- whether cyclomatic complexity, Halstead
+Volume, or an OO coupling measure --- its value is typically assessed, at
+least in part, by determining whether it explains variance in quality or
+productivity that LOC does not \cite[p.~691]{zuse1998framework}.
+This benchmark role makes the LOC--Volume relationship directly relevant to
+the question of whether Halstead Volume constitutes a genuinely independent
+measure or a mathematical transformation of a quantity that LOC already
+captures.
+
+% -------------------------------------------------------------------
+\subsection*{3.3 Comparative Studies of Size and Complexity Metrics}
+\label{sec:3.3}
+% -------------------------------------------------------------------
+
+Whether complexity metrics add anything beyond what LOC already captures is
+one of the persistent questions in empirical software engineering --- and it
+maps directly onto Research Question~2 of this thesis: is Halstead Volume an
+independent metric, or does it amount to a more elaborate way of counting lines?
+
+Chidamber and Kemerer \cite{chidamber1994metrics} proposed a suite of
+object-oriented metrics and validated them empirically against effort and
+fault data from two industrial organisations.
+A recurring finding in their analysis was that several CK metrics --- notably
+WMC (Weighted Methods per Class), a measure of method-level complexity
+aggregated to the class level --- correlated moderately with class size, yet
+still contributed statistically significant predictive power in multivariate
+models that included LOC as a control variable.
+This result established an important methodological precedent: correlation
+between a complexity metric and LOC does not, by itself, disqualify the
+complexity metric as a useful independent measure.
+What matters is whether the metric explains residual variance in a criterion
+variable after LOC has been accounted for, or equivalently, whether the
+LOC--metric ratio is sufficiently variable across programs to be informative
+on its own terms.
+
+McCabe \cite{mccabe1976complexity} proposed cyclomatic complexity as a
+count of independent paths through a program's control flow graph, arguing
+that this structural measure would prove more informative for testing and
+maintenance prediction than LOC.
+Subsequent empirical studies produced mixed findings: some confirmed that
+cyclomatic complexity predicted defects after controlling for LOC, while
+others --- including the analysis of Shepperd and Ince \cite{shepperd1994critique}
+--- found the metric to be largely redundant with size once confounds were
+properly controlled.
+The debate over cyclomatic complexity is instructive for the Halstead Volume
+case because it demonstrates that high correlation between a complexity metric
+and LOC does not preclude independent utility, but also that strong claims
+about independence must be supported by careful statistical analysis rather
+than assumed.
+
+Zuse \cite[p.~691]{zuse1998framework} provided a formal measurement-theoretic
+framework for evaluating the independence of software metrics.
+Within his framework, two metrics are considered non-redundant if and only if
+they satisfy different empirical relational systems --- that is, if programs
+can be ordered differently by the two metrics.
+Applied to the LOC--Volume comparison, this framework suggests that the
+relevant empirical question is not simply whether $r$ or $\rho$ is high, but
+whether the ratio $V / N$ is constant across programs.
+If it is constant, Volume is a linear transformation of LOC and the two are
+informationally equivalent; if it varies systematically, Volume carries
+information that LOC does not.
+This formulation provides the theoretical motivation for the Vol/LOC ratio
+analysis conducted in the present thesis.
+
+A complementary approach to testing metric independence draws on the concept
+of incremental explanatory power in regression models.
+If a complexity metric explains variance in a quality attribute --- such as
+defect density, change frequency, or maintenance effort --- beyond what LOC
+already accounts for, the two metrics are functionally non-redundant regardless
+of their bivariate correlation coefficient.
+Shepperd and Ince \cite{shepperd1994critique} applied this logic to the
+Henry--Kafura information-flow metric and to Halstead's difficulty measure,
+finding that neither contributed statistically significant additional explanatory
+power after LOC was controlled for in their dataset.
+This result is not universal: Koten and Gray \cite{koten2007application}
+found incremental validity for Halstead Volume in specific predictive contexts,
+and several more recent studies have replicated that finding in different
+language and domain settings.
+The picture that emerges from these comparative studies is not a clean verdict
+either way.
+Whether Halstead Volume is independent of LOC appears to be conditional: it
+shows up in some datasets, at some granularities, and for some quality
+criteria, but not others.
+Resolving the question requires examining both the correlation structure and
+the ratio behaviour across a large, varied corpus --- not a single correlation
+coefficient from a small, homogeneous sample.
+
+% -------------------------------------------------------------------
+\subsection*{3.4 Mining Software Repositories at Scale}
+\label{sec:3.4}
+% -------------------------------------------------------------------
+
+Large-scale automated extraction of metrics from public code repositories ---
+the approach used in this thesis --- sits within the Mining Software
+Repositories (MSR) tradition.
+Hassan \cite{hassan2008road} surveyed the early MSR field and argued that
+analysis of real version histories, issue trackers, and code repositories
+offers a level of ecological validity that controlled laboratory studies
+cannot match: it examines how software is actually built, rather than how it
+is built under observation.
+
+GitHub has become the dominant data source for MSR studies, providing access
+to millions of public repositories across all major programming languages.
+However, the availability of large volumes of data does not eliminate the
+need for principled dataset construction.
+Kalliamvakou et al.\ \cite{kalliamvakou2014promises} conducted a large-scale
+analysis of GitHub repository characteristics and documented a set of
+``perils'' that affect the representativeness of naive random samples.
+Among their key findings: the majority of public GitHub repositories are
+personal projects or forks rather than collaboratively maintained codebases;
+a substantial fraction of repositories are inactive or contain fewer than ten
+commits; and many repositories are used for purposes other than software
+development, such as document storage or configuration management.
+These findings imply that any MSR study must apply explicit quality filters
+to obtain a dataset that is representative of the phenomena under investigation.
+
+Cosentino, Canovas Izquierdo, and Cabot \cite{cosentino2016findings} reviewed
+methodological approaches in MSR studies and found that while Python
+repositories are among the most frequently studied, systematic cross-project
+metric analysis at multiple levels of granularity --- file, package, and
+application --- remains relatively rare.
+Most studies either analyse a single granularity level or aggregate to the
+project level directly, without examining whether the relationships observed
+at finer granularities persist at coarser ones.
+This gap in the literature is one the present thesis directly addresses by
+conducting the LOC--Volume correlation analysis at all three levels
+simultaneously.
+
+Python's growing dominance in open-source software development makes it
+a particularly suitable target language for large-scale metric studies.
+The language's explicit treatment of modules and packages provides natural
+intermediate aggregation units between the file and the application, and the
+availability of mature static analysis tools --- including radon --- makes
+automated metric extraction both reliable and reproducible.
+
+A further methodological consideration in MSR studies is the avoidance of
+selection bias in repository sampling.
+Studies that restrict their sample to the most-starred or most-forked
+repositories risk over-representing the upper tail of the size and activity
+distributions, and sampling strategies that spread coverage across activity
+and visibility strata are therefore preferable for obtaining representative
+corpora.
+
+% -------------------------------------------------------------------
+\subsection*{3.5 Power-Law Behaviour in Software Artefacts}
+\label{sec:3.5}
+% -------------------------------------------------------------------
+
+Software size and complexity distributions are not bell-shaped.
+Across many studies and language settings they exhibit heavy tails: a small
+fraction of files or modules accounts for a disproportionate share of the
+total metric value.
+Louridas, Spinellis, and Vlachos \cite{louridas2008power} documented this
+pattern systematically, analysing LOC, fan-in, and fan-out at function, class,
+and module level across a corpus of open-source projects and finding that all
+three consistently followed power-law distributions.
+They interpreted this finding in terms of preferential attachment dynamics:
+large modules accumulate additional code more readily than small ones because
+they are already central to the system's architecture, leading to a
+multiplicative growth process that generates heavy-tailed size distributions.
+
+The scale-free nature of software size distributions has a direct consequence
+for LOC--Volume correlation studies beyond simply motivating the use of
+rank-based tests.
+When two variables each follow heavy-tailed distributions with similar shape
+parameters, a high bivariate Pearson correlation can arise partly from their
+shared distributional structure rather than from a genuine monotonic
+relationship between their values \cite{clauset2009power}.
+In the LOC--Volume setting this means that a portion of any reported Pearson
+correlation may reflect the shared power-law tail rather than a stable
+linear relationship, making it impossible to interpret the coefficient without
+first transforming the data.
+The log-log regression model addresses this directly: by operating in the
+log-transformed space it compresses the heavy tails and stabilises the
+variance, rendering the scaling relationship between LOC and Volume visible
+as a linear slope.
+The exponent $\beta$ of the fitted power law $V \propto N^\beta$ then carries
+interpretable meaning: $\beta = 1$ indicates strictly proportional scaling
+(Volume grows at the same rate as LOC, implying constant complexity density),
+$\beta > 1$ indicates super-linear growth (complexity density increases with
+file size), and $\beta < 1$ indicates sub-linear growth.
+The empirical values of $\beta$ reported in Chapter~5 show that this
+distinction matters: the scaling regime differs substantially between the
+file, package, and application levels, a finding that could not have been
+detected by Pearson correlation alone.
+
+For metric correlation studies, heavy-tailed distributions create specific
+problems.
+Standard Pearson correlation assumes bivariate normality, an assumption that
+is systematically violated when either or both variables follow power-law
+or log-normal distributions.
+Rank-based correlation coefficients such as Spearman's $\rho$ are
+distribution-free and remain valid under heavy tails
+\cite{spearman1904proof}.
+The log-log regression model is a natural companion to power-law
+distributions: if $V \propto N^\beta$, the relationship appears linear on
+log-log axes and the exponent $\beta$ has a direct interpretation as the
+scaling rate of Volume with LOC.
+
+Clauset, Shalizi, and Newman \cite{clauset2009power} provided a comprehensive
+statistical framework for identifying and fitting power-law distributions
+in empirical data, cautioning that visual inspection of log-log plots is
+insufficient and that maximum likelihood estimation with goodness-of-fit
+testing is required for rigorous inference.
+While the present thesis does not test whether the LOC or Volume distributions
+themselves follow power laws, the scaling exponent analysis and log-log
+regression are motivated by this body of work, and the non-normality of both
+metrics is treated as a given rather than an assumption to be tested post hoc.
+
+% -------------------------------------------------------------------
+\subsection*{3.6 Research Gaps and Thesis Positioning}
+\label{sec:3.6}
+% -------------------------------------------------------------------
+
+The preceding sections reveal four areas where the existing literature falls
+short of what is needed to answer the questions posed in this thesis.
+
+\textbf{Gap 1: No large-scale Python-specific study.}
+The empirical validation literature for Halstead metrics is concentrated
+in procedural languages (C, FORTRAN, Pascal, PL/I) studied in the 1970s
+through 1990s.
+Python's token model --- where indentation has syntactic significance,
+constructs such as list comprehensions produce complex sub-expressions in
+compact code, and dynamic typing eliminates the operator/operand declarations
+present in statically typed languages --- may systematically alter the
+LOC--Volume relationship relative to what was observed in earlier studies.
+No empirical study has tested the LOC--Volume relationship in a large-scale
+Python corpus.
+
+\textbf{Gap 2: No systematic multi-level analysis.}
+Existing comparative studies of LOC and complexity metrics are almost
+universally conducted at a single level of granularity, typically the
+function or the file.
+The question of whether the LOC--Volume relationship is stable across
+the file, package, and application levels has not been addressed.
+Yet this question is important: if the relationship strengthens substantially
+at coarser granularities (as the present results confirm), then claims about
+metric redundancy or independence derived from file-level analysis may not
+generalise to the project level, and vice versa.
+
+\textbf{Gap 3: Absence of modern statistical rigour in existing studies.}
+The early validation literature relied heavily on Pearson correlation and
+ordinary least squares regression without testing the distributional
+assumptions these methods require.
+Given the heavy-tailed nature of software size distributions
+\cite{louridas2008power}, Pearson correlation is likely to be inflated
+by a small number of influential observations.
+Few existing studies report rank-based correlation, bootstrap confidence
+intervals, or outlier robustness analyses --- all of which are standard
+practice in contemporary empirical software engineering.
+
+\textbf{Gap 4: The metric independence question is unresolved for Python.}
+While the measurement-theoretic framework of Zuse \cite[p.~691]{zuse1998framework}
+provides a principled basis for distinguishing independent from redundant
+metrics, and while Chidamber and Kemerer \cite{chidamber1994metrics} and others
+have applied this logic to OO metrics, no study has applied it systematically
+to the LOC--Volume pair in Python.
+In particular, the behaviour of the Vol/LOC ratio across project size strata
+--- which would reveal whether the information content of Volume relative to
+LOC is constant or context-dependent --- has not previously been examined.
+
+The present thesis is designed to address all four gaps.
+It constructs a corpus of 744 candidate Python repositories from GitHub using
+star-bucketed sampling, extracts LOC and Halstead Volume at the file, package,
+and application levels using radon, and analyses the resulting dataset using
+Spearman rank correlation, bootstrap confidence intervals, power-law regression,
+and stratified analysis.
+The combination of scale (387 repositories after quality filtering), statistical
+rigour, multi-level analysis, and focus on Python distinguishes this study from
+all prior work in the Halstead metrics literature.
+
+% -------------------------------------------------------------------
+\subsection*{Summary}
+% -------------------------------------------------------------------
+
+Two conclusions stand out from this review.
+First, the theoretical apparatus behind Halstead's metrics has not held up,
+but Volume has outlasted its own justification: it continues to show
+empirical correlations with effort and defect outcomes across a range of
+studies.
+Whether that utility reflects something genuinely distinct from programme
+size, or whether it is largely a function of LOC in disguise, is the
+question this thesis addresses.
+Second, the studies that have come closest to answering it worked with small
+samples, restricted languages, and statistical methods that are now
+considered inadequate for heavy-tailed data.
+
+Comparative metric studies, from McCabe \cite{mccabe1976complexity} to
+Chidamber and Kemerer \cite{chidamber1994metrics}, have established that
+high correlation between a metric and LOC does not, by itself, disqualify
+the metric: what matters is whether the Vol/LOC ratio varies systematically
+across programs.
+The MSR methodology and the power-law considerations reviewed in
+Sections~3.4 and~3.5 together justify both the scale of the dataset and
+the choice of log-log regression as a modelling tool.
+The four gaps identified in \hyperref[sec:3.6]{Section~3.6} --- no
+Python-specific data, single-level analysis, limited statistical rigour,
+and unresolved independence question --- directly shape the study design
+described in Chapter~4.
+
+\printbibliography
+
+\end{document}

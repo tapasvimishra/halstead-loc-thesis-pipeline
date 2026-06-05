@@ -1,0 +1,307 @@
+\documentclass[USenglish,oneside]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[big]{dg}
+\usepackage{enumitem}
+\usepackage[backend=biber,natbib=false]{biblatex}
+
+\begin{document}
+
+\author[1]{Tapasvi Mishra, 315389}
+\affil[1]{Schmalkalden University of Applied Sciences, E-mail: t.mishra@stud.fh-sm.de}
+
+\title{\huge Proposed Thesis Structure\\[0.4em]
+\Large An Empirical Investigation of the Relationship Between\\
+Halstead Program Volume and Lines of Code in Open-Source Python Projects}
+
+\runningtitle{Proposed Thesis Structure}
+
+\journalname{MASTER THESIS --- TABLE OF CONTENTS}
+\startpage{1}
+
+\maketitle
+
+% -------------------------------------------------------------------
+\section{Chapter 1 --- Introduction \hfill \normalfont\normalsize approx.\ 5 pages}
+% -------------------------------------------------------------------
+
+\subsection*{1.1 Background and Motivation}
+Introduces software metrics as tools for assessing and comparing software systems.
+Motivates the study by highlighting the widespread use of Lines of Code (LOC) as a
+size metric and the role of Halstead complexity measures as an alternative characterisation
+of source code. Argues that the empirical relationship between these two metrics
+is insufficiently understood, particularly across different project scales and abstraction
+levels.
+
+\subsection*{1.2 Problem Definition}
+Defines the core research problem: it is unclear whether Halstead Program Volume
+provides information beyond what LOC already captures, or whether it is essentially
+a redundant proxy metric. Describes how the absence of large-scale empirical evidence
+across file, package, and application levels motivates this study.
+
+\subsection*{1.3 Research Objectives}
+\begin{itemize}[leftmargin=2em]
+  \item[\textbf{O1:}] To construct a large-scale dataset of open-source Python
+        repositories from GitHub using automated collection and rigorous quality filtering.
+  \item[\textbf{O2:}] To compute Halstead Program Volume and Lines of Code at three
+        aggregation levels --- file (class proxy), package, and complete application ---
+        using static source code analysis.
+  \item[\textbf{O3:}] To apply rigorous statistical methods (normality tests, Spearman
+        rank correlation, Pearson correlation with bootstrap confidence intervals,
+        and power-law regression) to characterise the relationship between the two metrics.
+  \item[\textbf{O4:}] To investigate whether the LOC--Volume relationship is consistent
+        across projects of different sizes through a stratified analysis
+        (small, medium, and large projects).
+\end{itemize}
+
+\subsection*{1.4 Research Questions}
+\begin{itemize}[leftmargin=2em]
+  \item[\textbf{RQ1:}] Is there a statistically significant correlation between
+        Halstead Program Volume and Lines of Code in open-source Python projects,
+        and how strong and stable is this relationship across file, package, and
+        application levels?
+  \item[\textbf{RQ2:}] Does the relationship between Halstead Program Volume and
+        Lines of Code vary systematically across projects of different sizes, and
+        can Halstead Volume be considered an independent metric rather than a
+        redundant proxy for LOC?
+\end{itemize}
+
+\subsection*{1.5 Thesis Structure}
+Brief outline of the remaining chapters.
+
+% -------------------------------------------------------------------
+\section{Chapter 2 --- Theoretical Background \hfill \normalfont\normalsize approx.\ 12 pages}
+% -------------------------------------------------------------------
+
+Provides the foundational knowledge required to understand the empirical study.
+
+\subsection*{2.1 Software Metrics --- Overview and Purpose}
+Definitions, classification of metrics (size, complexity, coupling), and their role in
+software engineering research and practice. References: Fenton \& Pfleeger (1997).
+
+\subsection*{2.2 Lines of Code (LOC)}
+\begin{itemize}
+  \item 2.2.1 Definition and variants: physical LOC, logical LOC, comment LOC
+  \item 2.2.2 Measurement using \texttt{radon} (\texttt{raw.analyze()})
+  \item 2.2.3 Advantages: simplicity, language-independence
+  \item 2.2.4 Limitations and criticisms
+\end{itemize}
+
+\subsection*{2.3 Halstead Complexity Measures}
+\begin{itemize}
+  \item 2.3.1 Historical background --- Maurice Halstead (1977)
+  \item 2.3.2 Core concepts: operators ($\eta_1$, $N_1$) and operands ($\eta_2$, $N_2$)
+  \item 2.3.3 Halstead Program Volume: $V = N \cdot \log_2 \eta$ --- formula and interpretation
+  \item 2.3.4 Other Halstead measures: Difficulty, Effort, Time (for context)
+  \item 2.3.5 Measurement using \texttt{radon} (\texttt{metrics.h\_visit()})
+  \item 2.3.6 Critique of Halstead metrics. References: Shepperd \& Ince (1994)
+\end{itemize}
+
+\subsection*{2.4 Statistical Methods Used in This Study}
+\begin{itemize}
+  \item 2.4.1 Normality testing: Shapiro-Wilk and D'Agostino K\textsuperscript{2}
+  \item 2.4.2 Pearson correlation coefficient and its assumptions
+  \item 2.4.3 Spearman rank correlation --- rationale for non-normal data
+  \item 2.4.4 Bootstrap confidence intervals (percentile method)
+  \item 2.4.5 Power-law regression via log-log OLS --- interpreting the exponent $\beta$
+  \item 2.4.6 Outlier detection using z-scores on log-transformed data
+\end{itemize}
+
+% -------------------------------------------------------------------
+\section{Chapter 3 --- Related Work \hfill \normalfont\normalsize approx.\ 8 pages}
+% -------------------------------------------------------------------
+
+Surveys prior empirical studies relevant to this thesis.
+
+\subsection*{3.1 Empirical Studies Comparing LOC with Complexity Metrics}
+Review of studies that examined whether Halstead or other complexity metrics
+correlate with, or provide information beyond, LOC. Identifies the main findings
+and their limitations (language bias, small datasets, single abstraction level).
+
+\subsection*{3.2 Mining Software Repositories --- Methods and Validity}
+Discusses the methodology of collecting data from open-source platforms (GitHub),
+including known biases and mitigation strategies.
+References: Kalliamvakou et al.\ (2014), Cosentino et al.\ (2016).
+
+\subsection*{3.3 Critique and Validation of Halstead Metrics}
+Summarises the academic debate on Halstead's theoretical foundations and empirical
+validity. References: Shepperd \& Ince (1994), Smith (1982).
+
+\subsection*{3.4 Research Gap}
+Identifies that no large-scale study has examined the LOC--Halstead Volume relationship
+in Python open-source projects across three aggregation levels with scale-stratified analysis,
+motivating this thesis.
+
+% -------------------------------------------------------------------
+\section{Chapter 4 --- Methodology \hfill \normalfont\normalsize approx.\ 12 pages}
+% -------------------------------------------------------------------
+
+Describes the complete empirical design, from data collection to statistical analysis.
+
+\subsection*{4.1 Research Design}
+Characterises the study as a quantitative, observational empirical study following
+established Mining Software Repositories (MSR) methodology.
+
+\subsection*{4.2 Dataset Construction}
+\begin{itemize}
+  \item 4.2.1 Data source: GitHub public repositories via the Search API
+  \item 4.2.2 Star-stratified sampling --- rationale for bypassing the 1,000-result API cap
+  \item 4.2.3 Quality filters: Python share $\geq 50\%$, explicit open-source licence,
+        active since 2022, repository size 200\,KB--200\,MB, LOC $\geq 1{,}000$
+  \item 4.2.4 Final dataset: 744 candidates $\rightarrow$ 387 repositories included
+\end{itemize}
+
+\subsection*{4.3 Metric Computation}
+\begin{itemize}
+  \item 4.3.1 Tool: \texttt{radon} (Python static analysis library)
+  \item 4.3.2 LOC: logical lines of code (\texttt{radon.raw.analyze().lloc})
+  \item 4.3.3 Halstead Volume: \texttt{radon.metrics.h\_visit().total.volume}
+  \item 4.3.4 Excluded directories: tests, documentation, virtual environments,
+        auto-generated code
+\end{itemize}
+
+\subsection*{4.4 Aggregation Levels}
+\begin{itemize}
+  \item 4.4.1 File level --- used as class-level proxy (justified for Python)
+  \item 4.4.2 Package level --- directory-level aggregation
+  \item 4.4.3 Application level --- repository-wide aggregation
+\end{itemize}
+
+\subsection*{4.5 Statistical Analysis Procedure}
+\begin{itemize}
+  \item 4.5.1 Descriptive statistics at all three levels
+  \item 4.5.2 Normality testing $\rightarrow$ selection of primary statistic
+  \item 4.5.3 Spearman $\rho$ and Pearson $r$ with bootstrap 95\,\% CI
+  \item 4.5.4 Power-law regression ($\beta$ exponent via log-log OLS)
+  \item 4.5.5 Outlier identification and robustness check
+  \item 4.5.6 Vol/LOC ratio distribution analysis
+  \item 4.5.7 Stratified analysis by project size (small, medium, large)
+\end{itemize}
+
+\subsection*{4.6 Implementation}
+Overview of the automated three-stage pipeline:
+\texttt{collect} $\rightarrow$ \texttt{extract} $\rightarrow$ \texttt{analyze},
+including parallelisation, resume capability, and timeout handling.
+
+\subsection*{4.7 Threats to Validity}
+\begin{itemize}
+  \item Construct validity: file-level as class-level proxy in Python
+  \item Internal validity: radon computation timeouts causing zero-volume records
+  \item External validity: Python-only dataset; star-stratified but still popularity-biased
+  \item Conclusion validity: multiple statistical tests without correction
+\end{itemize}
+
+% -------------------------------------------------------------------
+\section{Chapter 5 --- Results \hfill \normalfont\normalsize approx.\ 13 pages}
+% -------------------------------------------------------------------
+
+Presents the empirical findings without interpretation (interpretation is in Chapter 6).
+
+\subsection*{5.1 Dataset Overview}
+Final dataset statistics: 387 repositories, 1,199 packages, 36,355 files.
+Distribution across project size strata.
+
+\subsection*{5.2 Descriptive Statistics}
+Summary statistics for LOC and Halstead Volume at all three levels.
+
+\subsection*{5.3 Normality Test Results}
+Shapiro-Wilk (application, package) and D'Agostino K\textsuperscript{2} (file level) results.
+Conclusion: all levels non-normal $\Rightarrow$ Spearman $\rho$ is the primary statistic.
+
+\subsection*{5.4 Correlation Analysis}
+\begin{itemize}
+  \item 5.4.1 Application level: Spearman $\rho = 0.841$, Pearson $r = 0.942$,
+        95\,\% CI $[0.899,\,0.968]$
+  \item 5.4.2 Package level: Spearman $\rho = 0.913$, Pearson $r = 0.939$
+  \item 5.4.3 File level: Spearman $\rho = 0.824$, Pearson $r = 0.666$
+\end{itemize}
+
+\subsection*{5.5 Power-Law Exponent $\beta$}
+\begin{itemize}
+  \item Application: $\beta = 1.01$, 95\,\% CI $[0.953,\,1.068]$ --- near-linear
+  \item Package: $\beta = 1.19$, CI $[1.157,\,1.222]$ --- super-linear
+  \item File: $\beta = 1.36$, CI $[1.347,\,1.373]$ --- strongly super-linear
+\end{itemize}
+
+\subsection*{5.6 Outlier Robustness Check}
+Spearman $\rho$ with and without outliers (z-score threshold = 3.0).
+All levels stable: $\Delta\rho < 0.004$.
+
+\subsection*{5.7 Halstead Volume / LOC Ratio Distribution}
+Ratio statistics at all three levels. Application-level coefficient of variation = 68\,\%;
+range 0.0--10.2. Histogram figures included.
+
+\subsection*{5.8 Stratified Analysis by Project Size}
+\begin{itemize}
+  \item Small (1K--5K LOC, $n=242$): $\rho = 0.540$, Ratio IQR = 2.619
+  \item Medium (5K--50K LOC, $n=105$): $\rho = 0.804$, Ratio IQR = 1.608
+  \item Large ($\geq$50K LOC, $n=40$): $\rho = 0.783$, Ratio IQR = 1.123
+\end{itemize}
+
+% -------------------------------------------------------------------
+\section{Chapter 6 --- Discussion \hfill \normalfont\normalsize approx.\ 8 pages}
+% -------------------------------------------------------------------
+
+Interprets the results in the context of the research questions and prior work.
+
+\subsection*{6.1 Answer to RQ1 --- Correlation Across Abstraction Levels}
+Interprets the strong but imperfect correlations. Discusses what $\rho = 0.841$
+at application level means: a real relationship exists, but it does not justify
+treating the metrics as interchangeable.
+
+\subsection*{6.2 Answer to RQ2 --- Scale Dependency and Metric Independence}
+Interprets the stratified results. The weak correlation for small projects
+($\rho = 0.540$) combined with high ratio variance (IQR = 2.619) is the
+primary empirical argument that Halstead Volume is not a LOC proxy for
+small codebases. Discusses the convergence effect for larger projects.
+
+\subsection*{6.3 The Vol/LOC Ratio as Evidence Against Metric Redundancy}
+Discusses the 68\,\% coefficient of variation at application level.
+If Halstead were purely a LOC function, the ratio would be constant.
+The observed variance constitutes direct empirical evidence of metric independence.
+
+\subsection*{6.4 Interpretation of the Power-Law Exponent $\beta$}
+Discusses the increasing $\beta$ from application (1.01) to file level (1.36).
+Complexity density (Volume per LOC) grows with file size --- an aggregate
+cancellation effect normalises this at application level.
+
+\subsection*{6.5 Comparison with Prior Work}
+Relates findings to existing literature on Halstead critique (Shepperd \& Ince 1994)
+and metric correlation studies. Agrees and disagrees where supported by data.
+
+\subsection*{6.6 Implications for Software Engineering Practice}
+When should practitioners rely on LOC versus Halstead Volume?
+Recommendations based on the empirical evidence (project size matters).
+
+\subsection*{6.7 Limitations}
+Python-only scope, class-level proxy, computation timeouts,
+popularity-biased sampling.
+
+% -------------------------------------------------------------------
+\section{Chapter 7 --- Conclusion \hfill \normalfont\normalsize approx.\ 3 pages}
+% -------------------------------------------------------------------
+
+\subsection*{7.1 Summary of Contributions}
+Recaps the dataset, the empirical findings, and the additional stratified analysis
+as the main contributions of this thesis.
+
+\subsection*{7.2 Future Work}
+\begin{itemize}
+  \item Extending the study to other programming languages (Java, C++, PHP)
+        as originally listed in the thesis topic sheet
+  \item Longitudinal analysis --- how does the LOC--Volume relationship evolve
+        over project lifetime? (related to Topic 2 in the topics sheet)
+  \item Including Halstead Difficulty as a second metric for comparison with LOC
+  \item Larger dataset ($>$1,000 repositories) with improved clone infrastructure
+\end{itemize}
+
+% -------------------------------------------------------------------
+\section*{Appendix --- Data Collection and Analysis Pipeline \hfill \normalfont\normalsize approx.\ 2 pages}
+% -------------------------------------------------------------------
+
+Documents the three-stage automated pipeline (\texttt{collect} / \texttt{extract} / \texttt{analyze})
+including key implementation decisions: star-stratified GitHub sampling,
+per-file timeout handling, resume capability, and parallel extraction.
+Provides the pipeline architecture diagram and repository selection flowchart.
+
+\end{document}

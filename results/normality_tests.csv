@@ -1,0 +1,4 @@
+Level,n,Test,LOC stat,LOC p,Vol stat,Vol p,Normal?
+Application,387,Shapiro-Wilk,0.3817,3.467e-34,0.3195,2.095e-35,No
+Package,1199,Shapiro-Wilk,0.2053,2.254e-57,0.1663,3.300e-58,No
+File,36355,D'Agostino K²,71653.145,0.000e+00,59795.2436,0.000e+00,No
