@@ -1,0 +1,78 @@
+quantity,value
+n,619.0
+spearman radon volume vs token volume,0.9413312744407066
+sd log10 LOC Large,0.25825612149648125
+sd log10 LOC Medium,0.2814031478532154
+sd log10 LOC Small,0.20515670774611297
+sd log10 LOC all,0.5795651565357851
+difference tokens-radon lo,0.06147974495782523
+difference tokens-radon hi,0.09341305598835123
+radon intercept,0.21746848118919182
+radon prediction factor p50,1.573694441458438
+radon prediction factor p75,2.0949353394632837
+radon prediction factor p90,2.83521025888269
+radon prediction factor p95,3.63545573912366
+radon loo prediction factor p50,1.576337599264773
+radon kendall,0.721129514696479
+radon share of project pairs ranked differently,0.1394352426517605
+radon spearman p,2.3717673425745448e-220
+radon ratio p5,0.6697448379342733
+radon ratio p95,5.49762636962385
+radon similar-size pairs,7772.0
+radon similar-size volume factor p50,1.8739147195955659
+radon similar-size volume factor p90,4.716930611951289
+tokens intercept,1.5342059357756037
+tokens prediction factor p50,1.2017849495313961
+tokens prediction factor p75,1.3999434581036836
+tokens prediction factor p90,1.6123697115223312
+tokens prediction factor p95,1.7653243510210195
+tokens loo prediction factor p50,1.203478453360071
+tokens kendall,0.8613725245219569
+tokens share of project pairs ranked differently,0.06931373773902155
+tokens spearman p,0.0
+tokens ratio p5,20.80532130194027
+tokens ratio p95,54.441856630703555
+tokens similar-size pairs,7772.0
+tokens similar-size volume factor p50,1.3229804932265086
+tokens similar-size volume factor p90,2.0320234925646834
+"radon length / token length, all files",0.07810830948361505
+radon operators / token operators,0.05311756334671489
+radon operands / token operands,0.10438544831578082
+tokens per line,4.333338752584251
+files 1-10 n,5621.0
+files 1-10 zero share radon,0.9370218822273617
+files 1-10 zero share tokens,0.12648994840775662
+files 10-25 n,7797.0
+files 10-25 zero share radon,0.7109144542772862
+files 10-25 zero share tokens,0.03462870334744132
+files 25-50 n,9876.0
+files 25-50 zero share radon,0.42162818955042525
+files 25-50 zero share tokens,0.0019238558120696638
+files 50-100 n,13909.0
+files 50-100 zero share radon,0.1730534186497951
+files 50-100 zero share tokens,0.0011503343159105614
+files 100-250 n,19678.0
+files 100-250 zero share radon,0.0797845309482671
+files 100-250 zero share tokens,0.0004573635532066267
+files 250-500 n,9572.0
+files 250-500 zero share radon,0.03625156707062265
+files 250-500 zero share tokens,0.0
+files 500-1e+09 n,7075.0
+files 500-1e+09 zero share radon,0.03208480565371025
+files 500-1e+09 zero share tokens,0.0001413427561837456
+packages per application median,2.0
+files per application median,42.0
+files per application mean,118.78513731825525
+max files share,0.028070938962028072
+stars 20-50 candidates,97.0
+stars 20-50 analysed,69.0
+stars 51-100 candidates,112.0
+stars 51-100 analysed,91.0
+stars 101-200 candidates,119.0
+stars 101-200 analysed,102.0
+stars 201-500 candidates,127.0
+stars 201-500 analysed,106.0
+stars 501-2000 candidates,155.0
+stars 501-2000 analysed,131.0
+stars >2000 candidates,134.0
+stars >2000 analysed,120.0

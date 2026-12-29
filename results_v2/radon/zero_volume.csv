@@ -1,0 +1,8 @@
+0,1
+files with Volume 0,19525.0
+share of files,0.26554509846589053
+share of LOC,0.07127307763616697
+  named __init__.py,5424.0
+  no source line at all (blank/comment/docstring only),990.0
+  with classes or functions,9355.0
+median LOC,22.0

@@ -24,3 +24,26 @@ env/
 # ── Secrets (never commit tokens) ────────────────────────────────────────────
 .env
 secrets.py
+
+# ── Copyrighted papers (never publish) ───────────────────────────────────────
+papers/
+
+# ── LaTeX helper files ───────────────────────────────────────────────────────
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.idx
+*.lof
+*.log
+*.lot
+*.out
+*.run.xml
+*.toc
+
+# ── Intermediate data and backups ────────────────────────────────────────────
+data_v2/parts/
+data_v2/first_run/
+data_v2/failed_checkout_logs/
+pilot_*/
+backup_*/

@@ -1,0 +1,9 @@
+0,1
+candidates,744
+processed so far,744
+repository ok,734
+repository unavailable,6
+repository no_commit_before_snapshot,4
+"ok, but no eligible Python file",5
+"measured, below 1,000 LOC",108
+applications analysed,619

@@ -1,0 +1,17 @@
+level,variable,scale,n,test,statistic,p
+Application,loc,raw,619,Shapiro-Wilk,0.4547544782329561,1.3442426583853915e-39
+Application,loc,"log10, >0",619,Shapiro-Wilk,0.9720095532771656,1.71533671481976e-09
+Application,volume,raw,619,Shapiro-Wilk,0.3908205631576315,3.727768950947039e-41
+Application,volume,"log10, >0",619,Shapiro-Wilk,0.998467948462875,0.8730032510444399
+Package,loc,raw,2622,Shapiro-Wilk,0.21871466330537304,3.819770427572558e-74
+Package,loc,"log10, >0",2622,Shapiro-Wilk,0.9801672019133434,1.1380441895251692e-18
+Package,volume,raw,2622,Shapiro-Wilk,0.18441108146948726,5.074872787201099e-75
+Package,volume,"log10, >0",2499,Shapiro-Wilk,0.9894930215442924,1.4015247482215346e-12
+File,loc,raw,73528,D'Agostino K2,154552.37708142478,0.0
+File,loc,"log10, >0",73528,D'Agostino K2,2838.297235810315,0.0
+File,volume,raw,73528,D'Agostino K2,236935.91128825853,0.0
+File,volume,"log10, >0",54003,D'Agostino K2,1241.8745015541904,2.1398256019503096e-270
+Class,loc,raw,134042,D'Agostino K2,264478.70246409567,0.0
+Class,loc,"log10, >0",134042,D'Agostino K2,4629.612896085,0.0
+Class,volume,raw,134042,D'Agostino K2,376174.1018419888,0.0
+Class,volume,"log10, >0",72571,D'Agostino K2,2161.8727098440536,0.0

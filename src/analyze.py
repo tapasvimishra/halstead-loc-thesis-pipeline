@@ -389,10 +389,7 @@ def _plot_stratified_scatter(repo_ok: pd.DataFrame):
         ax.grid(True, alpha=0.25)
 
     plt.tight_layout()
-    out = RESULTS_DIR / "stratified_scatter.png"
-    plt.savefig(out, dpi=150, bbox_inches="tight")
-    plt.close()
-    log.info("Saved %s", out)
+    _save_fig(RESULTS_DIR / "stratified_scatter.png")
 
 
 def _plot_stratified_comparison(strat_df: pd.DataFrame):
@@ -437,10 +434,7 @@ def _plot_stratified_comparison(strat_df: pd.DataFrame):
     ax2.grid(True, axis="y", alpha=0.25)
 
     plt.tight_layout()
-    out = RESULTS_DIR / "stratified_comparison.png"
-    plt.savefig(out, dpi=150, bbox_inches="tight")
-    plt.close()
-    log.info("Saved %s", out)
+    _save_fig(RESULTS_DIR / "stratified_comparison.png")
 
 
 # ── Plots ─────────────────────────────────────────────────────────────────────
@@ -478,10 +472,7 @@ def _plot_scatter_linear(repo_ok, pkg_df, file_df, n_repo: int, n_pkg: int, n_fi
         ax.grid(True, alpha=0.25)
 
     plt.tight_layout()
-    out = RESULTS_DIR / "scatter_linear.png"
-    plt.savefig(out, dpi=150, bbox_inches="tight")
-    plt.close()
-    log.info("Saved %s", out)
+    _save_fig(RESULTS_DIR / "scatter_linear.png")
 
 
 def _plot_scatter_loglog(repo_ok, pkg_df, file_df, n_repo: int, n_pkg: int, n_file: int):
@@ -516,10 +507,7 @@ def _plot_scatter_loglog(repo_ok, pkg_df, file_df, n_repo: int, n_pkg: int, n_fi
         ax.grid(True, alpha=0.25)
 
     plt.tight_layout()
-    out = RESULTS_DIR / "scatter_loglog.png"
-    plt.savefig(out, dpi=150, bbox_inches="tight")
-    plt.close()
-    log.info("Saved %s", out)
+    _save_fig(RESULTS_DIR / "scatter_loglog.png")
 
 
 def _plot_ratio_distribution(repo_ok, pkg_df, file_df,
@@ -547,17 +535,14 @@ def _plot_ratio_distribution(repo_ok, pkg_df, file_df,
         ax.set_ylabel("Count", fontsize=11)
         ax.set_title(
             f"{label}\nstd={ratio.std():.2f}  "
-            f"IQR=[{np.percentile(ratio,.25):.2f}, {np.percentile(ratio,.75):.2f}]",
+            f"IQR=[{np.percentile(ratio, 25):.2f}, {np.percentile(ratio, 75):.2f}]",
             fontsize=9.5,
         )
         ax.legend(fontsize=9)
         ax.grid(True, alpha=0.20)
 
     plt.tight_layout()
-    out = RESULTS_DIR / "ratio_distribution.png"
-    plt.savefig(out, dpi=150, bbox_inches="tight")
-    plt.close()
-    log.info("Saved %s", out)
+    _save_fig(RESULTS_DIR / "ratio_distribution.png")
 
 
 def _plot_outlier_highlight(repo_ok):
@@ -597,11 +582,7 @@ def _plot_outlier_highlight(repo_ok):
     ax.legend(fontsize=10)
     ax.grid(True, alpha=0.25)
     plt.tight_layout()
-
-    out = RESULTS_DIR / "outlier_highlight.png"
-    plt.savefig(out, dpi=150, bbox_inches="tight")
-    plt.close()
-    log.info("Saved %s", out)
+    _save_fig(RESULTS_DIR / "outlier_highlight.png")
 
 
 def _plot_ratio_by_repo(repo_ok):
@@ -631,11 +612,17 @@ def _plot_ratio_by_repo(repo_ok):
     ax.legend(fontsize=9)
     ax.grid(True, axis="x", alpha=0.25)
     plt.tight_layout()
+    _save_fig(RESULTS_DIR / "ratio_per_repo.png")
 
-    out = RESULTS_DIR / "ratio_per_repo.png"
-    plt.savefig(out, dpi=150, bbox_inches="tight")
+
+# ── Figure save helper ────────────────────────────────────────────────────────
+
+def _save_fig(png_path: Path):
+    """Save current figure as both PNG (pdfLaTeX) and EPS (LaTeX/DVI engine)."""
+    plt.savefig(png_path, dpi=150, bbox_inches="tight")
+    plt.savefig(png_path.with_suffix(".eps"), format="eps", bbox_inches="tight")
     plt.close()
-    log.info("Saved %s", out)
+    log.info("Saved %s (+ .eps)", png_path)
 
 
 # ── Save all tables ───────────────────────────────────────────────────────────

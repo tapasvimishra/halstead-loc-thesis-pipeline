@@ -126,12 +126,17 @@ series = {MSR 2014}
   year      = {1977}
 }
 
-@book{boehm1981software,
+@incollection{boehm2001economics,
   author    = {Boehm, Barry W.},
   title     = {Software Engineering Economics},
-  publisher = {Prentice-Hall},
-  address   = {Englewood Cliffs, NJ},
-  year      = {1981}
+  booktitle = {Pioneers and Their Contributions to Software Engineering},
+  editor    = {Broy, Manfred and Denert, Ernst},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  year      = {2001},
+  pages     = {99--150},
+  doi       = {10.1007/978-3-642-48354-7_5},
+  note      = {Reprint of the article in IEEE Transactions on Software Engineering, SE-10(1), 1984, pp. 4--21}
 }
 
 @article{mccabe1976complexity,
@@ -153,16 +158,18 @@ series = {MSR 2014}
   publisher = {IEEE}
 }
 
-@book{jones1986programming,
+@book{jones2008applied,
   author    = {Jones, Capers},
-  title     = {Programming Productivity},
+  title     = {Applied Software Measurement: Global Analysis of Productivity and Quality},
+  edition   = {3},
   publisher = {McGraw-Hill},
   address   = {New York},
-  year      = {1986}
+  year      = {2008},
+  doi       = {10.1036/0071502440}
 }
 
 @misc{radon2014,
-  author       = {Attardi, Michele},
+  author       = {Lacchia, Michele},
   title        = {radon: Code Metrics in {Python}},
   year         = {2014},
   howpublished = {Software library. Available at \url{https://radon.readthedocs.io}}
@@ -191,14 +198,15 @@ series = {MSR 2014}
 }
 
 @article{koten2007application,
-  author  = {Koten, Cevdet and Gray, Alex R.},
+  author  = {van Koten, C. and Gray, A. R.},
   title   = {An Application of {Bayesian} Network for Predicting
-             Object-Oriented Design Maintainability},
+             Object-Oriented Software Maintainability},
   journal = {Information and Software Technology},
-  volume  = {49},
-  number  = {9--10},
-  pages   = {994--1011},
-  year    = {2007}
+  volume  = {48},
+  number  = {1},
+  pages   = {59--67},
+  year    = {2006},
+  doi     = {10.1016/j.infsof.2005.03.002}
 }
 
 @article{shapiro1965analysis,
@@ -235,7 +243,7 @@ series = {MSR 2014}
 
 @article{pearson1895notes,
   author  = {Pearson, Karl},
-  title   = {Notes on Regression and Inheritance in the Case of Two Parents},
+  title   = {Note on Regression and Inheritance in the Case of Two Parents},
   journal = {Proceedings of the Royal Society of London},
   volume  = {58},
   pages   = {240--242},
@@ -316,3 +324,257 @@ series = {MSR 2014}
   publisher = {ACM}
 }
 
+% ============================================================
+%  Entries added for Ch4_Methodology.tex (Tapasvi Mishra, 2026)
+% ============================================================
+
+@article{scipy2020,
+  author  = {Virtanen, Pauli and Gommers, Ralf and Oliphant, Travis E.
+             and Haberland, Matt and Reddy, Tyler and Cournapeau, David
+             and Burovski, Evgeni and Peterson, Pearu and Weckesser, Warren
+             and Bright, Jonathan and {van der Walt}, St{\'e}fan J.
+             and Brett, Matthew and Wilson, Joshua and Millman, K.~Jarrod
+             and Mayorov, Nikolay and Nelson, Andrew R.~J. and Jones, Eric
+             and Kern, Robert and Larson, Eric and Carey, C.~J.
+             and Polat, {\.I}lhan and Feng, Yu and Moore, Eric W.
+             and VanderPlas, Jake and Laxalde, Denis and Perktold, Josef
+             and Cimrman, Robert and Henriksen, Ian and Quintero, E.~A.
+             and Harris, Charles R. and Archibald, Anne M.
+             and Ribeiro, Ant{\^o}nio H. and Pedregosa, Fabian
+             and {van Mulbregt}, Paul and {SciPy 1.0 Contributors}},
+  title   = {{SciPy} 1.0: Fundamental Algorithms for Scientific
+             Computing in {Python}},
+  journal = {Nature Methods},
+  volume  = {17},
+  pages   = {261--272},
+  year    = {2020},
+  doi     = {10.1038/s41592-019-0686-2}
+}
+
+@misc{github2023api,
+  author       = {{GitHub, Inc.}},
+  title        = {{GitHub REST API} Documentation},
+  year         = {2024},
+  howpublished = {Available at \url{https://docs.github.com/en/rest}},
+  note         = {Accessed: 2026-01-11}
+}
+
+
+@article{basili1983metric,
+  author  = {Basili, Victor R. and Selby, Richard W. and Phillips, Tsai-Yun},
+  title   = {Metric Analysis and Data Validation Across {Fortran} Projects},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {SE-9},
+  number  = {6},
+  pages   = {652--663},
+  year    = {1983},
+  doi     = {10.1109/TSE.1983.235430}
+}
+
+@article{jay2009cyclomatic,
+  author  = {Jay, Graylin and Hale, Joanne E. and Smith, Randy K. and
+             Hale, David P. and Kraft, Nicholas A. and Ward, Charles},
+  title   = {Cyclomatic Complexity and Lines of Code: Empirical Evidence
+             of a Stable Linear Relationship},
+  journal = {Journal of Software Engineering and Applications},
+  volume  = {2},
+  number  = {3},
+  pages   = {137--143},
+  year    = {2009},
+  doi     = {10.4236/jsea.2009.23020}
+}
+
+@article{landman2016empirical,
+  author  = {Landman, Davy and Serebrenik, Alexander and Bouwers, Eric and
+             Vinju, Jurgen J.},
+  title   = {Empirical Analysis of the Relationship between {CC} and {SLOC}
+             in a Large Corpus of {Java} Methods and {C} Functions},
+  journal = {Journal of Software: Evolution and Process},
+  volume  = {28},
+  number  = {7},
+  pages   = {589--618},
+  year    = {2016},
+  doi     = {10.1002/smr.1760}
+}
+
+@inproceedings{coimbra2018correlation,
+  author    = {Coimbra, Rodrigo Tavares and Resende, Ant{\^o}nio Maria Pereira de
+               and Terra, Ricardo},
+  title     = {A Correlation Analysis between {Halstead} Complexity Measures
+               and other Software Measures},
+  booktitle = {2018 XLIV Latin American Computer Conference (CLEI)},
+  publisher = {IEEE},
+  pages     = {31--39},
+  year      = {2018},
+  doi       = {10.1109/CLEI.2018.00014}
+}
+
+@manual{ieee1990glossary,
+  title        = {{IEEE} Standard Glossary of Software Engineering Terminology},
+  organization = {IEEE},
+  note         = {IEEE Std 610.12-1990},
+  year         = {1990},
+  doi          = {10.1109/IEEESTD.1990.101064}
+}
+
+@inproceedings{smith1980size,
+  author    = {Smith, Charles P.},
+  title     = {A Software Science Analysis of Programming Size},
+  booktitle = {Proceedings of the ACM 1980 Annual Conference},
+  publisher = {ACM},
+  pages     = {179--185},
+  year      = {1980},
+  doi       = {10.1145/800176.809965}
+}
+
+@article{shen1983revisited,
+  author  = {Shen, Vincent Y. and Conte, Samuel D. and Dunsmore, H. E.},
+  title   = {Software Science Revisited: A Critical Analysis of the Theory
+             and Its Empirical Support},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {SE-9},
+  number  = {2},
+  pages   = {155--165},
+  year    = {1983},
+  doi     = {10.1109/TSE.1983.236460}
+}
+
+@article{mamun2019effects,
+  author  = {Mamun, Md Abdullah Al and Berger, Christian and Hansson, J{\"o}rgen},
+  title   = {Effects of Measurements on Correlations of Software Code Metrics},
+  journal = {Empirical Software Engineering},
+  volume  = {24},
+  number  = {4},
+  pages   = {2764--2818},
+  year    = {2019},
+  doi     = {10.1007/s10664-019-09714-9}
+}
+
+@book{fenton2015software,
+  author    = {Fenton, Norman and Bieman, James},
+  title     = {Software Metrics: A Rigorous and Practical Approach},
+  edition   = {3},
+  publisher = {CRC Press},
+  address   = {Boca Raton, FL},
+  year      = {2015},
+  isbn      = {978-1-4398-3823-5}
+}
+% ============================================================
+%  Entries added 2026-12-29 (each compared with the paper itself, except the software papers)
+% ============================================================
+@inproceedings{lincke2008comparing,
+  author    = {Lincke, R{\"u}diger and Lundberg, Jonas and L{\"o}we, Welf},
+  title     = {Comparing Software Metrics Tools},
+  booktitle = {Proceedings of the 2008 International Symposium on Software Testing and Analysis (ISSTA '08)},
+  publisher = {ACM},
+  address   = {Seattle, WA},
+  pages     = {131--142},
+  year      = {2008},
+  doi       = {10.1145/1390630.1390648}
+}
+@article{lopes2017dejavu,
+  author  = {Lopes, Cristina V. and Maj, Petr and Martins, Pedro and Saini, Vaibhav and Yang, Di and Zitny, Jakub and Sajnani, Hitesh and Vitek, Jan},
+  title   = {{D{\'e}j{\`a}Vu}: A Map of Code Duplicates on {GitHub}},
+  journal = {Proceedings of the ACM on Programming Languages},
+  volume  = {1},
+  number  = {OOPSLA},
+  pages   = {84:1--84:28},
+  year    = {2017},
+  doi     = {10.1145/3133908}
+}
+@inproceedings{allamanis2019adverse,
+  author    = {Allamanis, Miltiadis},
+  title     = {The Adverse Effects of Code Duplication in Machine Learning Models of Code},
+  booktitle = {Proceedings of the 2019 ACM SIGPLAN International Symposium on New Ideas, New Paradigms, and Reflections on Programming and Software (Onward! 2019)},
+  publisher = {ACM},
+  pages     = {143--153},
+  year      = {2019},
+  doi       = {10.1145/3359591.3359735}
+}
+@article{munaiah2017curating,
+  author  = {Munaiah, Nuthan and Kroh, Steven and Cabrey, Craig and Nagappan, Meiyappan},
+  title   = {Curating {GitHub} for Engineered Software Projects},
+  journal = {Empirical Software Engineering},
+  volume  = {22},
+  number  = {6},
+  pages   = {3219--3253},
+  year    = {2017},
+  doi     = {10.1007/s10664-017-9512-6}
+}
+@inproceedings{dabic2021sampling,
+  author    = {Dabi{\'c}, Ozren and Aghajani, Emad and Bavota, Gabriele},
+  title     = {Sampling Projects in {GitHub} for {MSR} Studies},
+  booktitle = {2021 IEEE/ACM 18th International Conference on Mining Software Repositories (MSR)},
+  publisher = {IEEE},
+  pages     = {560--564},
+  year      = {2021},
+  doi       = {10.1109/MSR52588.2021.00074}
+}
+@inproceedings{vasilescu2011means,
+  author    = {Vasilescu, Bogdan and Serebrenik, Alexander and van den Brand, Mark},
+  title     = {By No Means: A Study on Aggregating Software Metrics},
+  booktitle = {Proceedings of the 2nd International Workshop on Emerging Trends in Software Metrics (WETSoM '11)},
+  publisher = {ACM},
+  pages     = {23--26},
+  year      = {2011},
+  doi       = {10.1145/1985374.1985381}
+}
+@misc{bommarito2019pypi,
+  author       = {Bommarito, Ethan and Bommarito, Michael J.},
+  title        = {An Empirical Analysis of the {Python Package Index (PyPI)}},
+  year         = {2019},
+  howpublished = {arXiv:1907.11073}
+}
+@article{elemam2001confounding,
+  author  = {El Emam, Khaled and Benlarbi, Sa{\"\i}da and Goel, Nishith and Rai, Shesh N.},
+  title   = {The Confounding Effect of Class Size on the Validity of Object-Oriented Metrics},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {27},
+  number  = {7},
+  pages   = {630--650},
+  year    = {2001},
+  doi     = {10.1109/32.935855}
+}
+@article{curtis1979measuring,
+  author  = {Curtis, Bill and Sheppard, Sylvia B. and Milliman, Phil and Borst, M. A. and Love, Tom},
+  title   = {Measuring the Psychological Complexity of Software Maintenance Tasks with the {Halstead} and {McCabe} Metrics},
+  journal = {IEEE Transactions on Software Engineering},
+  volume  = {SE-5},
+  number  = {2},
+  pages   = {96--104},
+  year    = {1979},
+  doi     = {10.1109/TSE.1979.234165}
+}
+@misc{pythontokenize,
+  author       = {{Python Software Foundation}},
+  title        = {tokenize --- Tokenizer for {Python} Source},
+  year         = {2025},
+  howpublished = {Python 3.14 documentation. Available at \url{https://docs.python.org/3/library/tokenize.html}}
+}
+@article{harris2020numpy,
+  author  = {Harris, Charles R. and Millman, K. Jarrod and van der Walt, St{\'e}fan J. and others},
+  title   = {Array Programming with {NumPy}},
+  journal = {Nature},
+  volume  = {585},
+  pages   = {357--362},
+  year    = {2020},
+  doi     = {10.1038/s41586-020-2649-2}
+}
+@inproceedings{mckinney2010pandas,
+  author    = {McKinney, Wes},
+  title     = {Data Structures for Statistical Computing in {Python}},
+  booktitle = {Proceedings of the 9th Python in Science Conference},
+  pages     = {56--61},
+  year      = {2010},
+  doi       = {10.25080/Majora-92bf1922-00a}
+}
+@article{hunter2007matplotlib,
+  author  = {Hunter, John D.},
+  title   = {Matplotlib: A {2D} Graphics Environment},
+  journal = {Computing in Science \& Engineering},
+  volume  = {9},
+  number  = {3},
+  pages   = {90--95},
+  year    = {2007},
+  doi     = {10.1109/MCSE.2007.55}
+}

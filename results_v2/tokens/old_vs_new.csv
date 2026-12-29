@@ -1,0 +1,7 @@
+0,1
+repositories in both,706
+LOC identical,235
+new LOC smaller,10
+new LOC more than 10 % larger,414
+"old < 1,000 LOC, now >= 1,000",223
+"old >= 1,000 LOC, now < 1,000",3

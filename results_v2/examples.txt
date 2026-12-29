@@ -1,0 +1,86 @@
+== worked function
+radon h1=2 h2=3 N1=2 N2=4 V=13.9 | tokens {'tok_h1': 9, 'tok_h2': 6, 'tok_N1': 11, 'tok_N2': 11, 'tok_volume': 85.95159310338741}
+== two files, separate and joined
+radon h1=1 h2=2 N1=1 N2=2 V=4.8 | tokens {'tok_h1': 6, 'tok_h2': 3, 'tok_N1': 6, 'tok_N2': 5, 'tok_volume': 34.86917501586544}
+radon h1=1 h2=4 N1=2 N2=4 V=13.9 | tokens {'tok_h1': 6, 'tok_h2': 4, 'tok_N1': 8, 'tok_N2': 7, 'tok_volume': 49.82892142331043}
+radon h1=1 h2=6 N1=3 N2=6 V=25.3 | tokens {'tok_h1': 6, 'tok_h2': 5, 'tok_N1': 14, 'tok_N2': 12, 'tok_volume': 89.94522208456974}
+== same length, different content
+6 radon h1=0 h2=0 N1=0 N2=0 V=0.0 | tokens {'tok_h1': 5, 'tok_h2': 6, 'tok_N1': 10, 'tok_N2': 10, 'tok_volume': 69.18863237274594}
+6 radon h1=4 h2=8 N1=6 N2=12 V=64.5 | tokens {'tok_h1': 11, 'tok_h2': 10, 'tok_N1': 19, 'tok_N2': 18, 'tok_volume': 162.51574464281416}
+== concentration
+total loc 15377279.0 top10% 0.5558077602676 top 10 apps 0.20768076068594452 bottom half 0.07201287041745162
+          n      med           mean        sum   fmed   fsum     share
+st                                                                    
+Small   237   2735.0    2783.476793   659684.0   15.0   4484  0.042900
+Medium  303  13466.0   17260.049505  5229795.0   66.0  26052  0.340099
+Large    79  79170.0  120098.734177  9487800.0  400.0  42992  0.617001
+file loc quantiles {0.1: 13.0, 0.25: 36.0, 0.5: 98.0, 0.75: 227.0, 0.9: 485.0, 0.99: 1749.729999999996}
+== five projects for Spearman
+                                              full_name       loc       volume_r      volume_t
+137  UCSD-Historical-Enrollment-Data/UCSDHistEnrollData    1328.0    4291.715819  4.594363e+04
+14                                        Air-IO/Air-IO    3729.0   12147.072757  1.855162e+05
+211                           callahantiff/PheKnowLator    7949.0   53956.955017  4.266143e+05
+32          DANG-ai/LLM-Training-Holistic-Data-Schedule   20911.0   50495.286422  6.327026e+05
+278                            facebookresearch/fairseq  105716.0  226984.461667  3.645737e+06
+volume_r 0.8999999999999998 0.987139992853998
+volume_t 0.9999999999999999 0.9983653434147571
+== extreme ratios
+br 
+                                               full_name       loc  files    br     bt
+407                                  mingrammer/diagrams   14489.0    261  0.05  13.35
+542                                 stripe/stripe-python  243045.0   1182  0.06  15.65
+580                                weaveworks/grafanalib    7304.0     16  0.18  38.49
+585  wsxqaza12/LLMAvatarTalk-An-Interactive-AI-Assistant    1077.0      9  0.19  23.17
+418                                   mozilla/cipherscan    2925.0     11  8.16  38.97
+322                                      hsokooti/RegNet   12247.0     68  8.67  60.73
+145                                           WFRT/verif   10988.0     25  8.82  54.05
+269                                    ethereum/research   29956.0    221  9.27  43.74
+bt 
+                              full_name       loc  files    br      bt
+508               russhughes/gc9a01_mpy   24558.0     94  0.41   10.69
+182                andrewvillazon/pbipy    6194.0     17  0.37   13.09
+407                 mingrammer/diagrams   14489.0    261  0.05   13.35
+43                   Fueled/django-init    1259.0     33  0.29   14.13
+117  SeanGilroy/blender-dactyl-keyboard    4808.0      1  6.12   88.39
+558                   tinygrad/tinygrad  229883.0    292  3.08   96.34
+65                      LitingLin/LoRAT   55202.0    646  2.32  113.46
+273              facebookresearch/Detic    9364.0     52  2.43  547.43
+== prediction examples
+volume_r 1.0202670519033186 1.6499412529110062 {1000: 1898, 10000: 19886, 100000: 208355}
+volume_t 0.999364032970512 34.214164236824516 {1000: 34064, 10000: 340143, 100000: 3396457}
+               full_name     loc      volume_r       volume_t  e_volume_r  e_volume_t
+5         2noise/ChatTTS  8740.0  14992.258967  290384.814901    1.156101    1.023851
+604  yuanzhi-zhu/DiffPIR  8670.0  60016.713822  367882.325053    3.491183    1.247350
+424     mxy493/YOLOv5-Qt  7983.0  43228.492721  479146.218950    2.735584    1.764321
+within 1.1 0.10823909531502424 0.2730210016155089
+within 1.25 0.27140549273021003 0.5799676898222941
+within 1.5 0.4555735056542811 0.8303715670436187
+within 2 0.7172859450726979 0.9725363489499192
+== outliers application
+volume_r                  full_name       loc      volume_r
+324  huggingface/diffusers  525726.0  1.829047e+06
+576      vllm-project/vllm  555804.0  1.308787e+06
+volume_t                  full_name       loc      volume_t
+324  huggingface/diffusers  525726.0  1.817320e+07
+558      tinygrad/tinygrad  229883.0  2.214608e+07
+576      vllm-project/vllm  555804.0  1.835410e+07
+== naive bootstrap over files
+volume [0.79574035 0.80231796]
+tok_volume [0.952178   0.95448762]
+== within project
+441 {'r': 0.15873015873015872, 't': 0.9047619047619048} {'r': 0.8571428571428571, 't': 0.9954648526077098} {'r': 21, 't': 0}
+== largest                  full_name       loc  files
+576      vllm-project/vllm  555804.0   1424
+324  huggingface/diffusers  525726.0    963
+383  localstack/localstack  319387.0   1018                     full_name     loc
+334  interline-io/planetutils  1008.0
+244      dfunckt/django-rules  1015.0
+== file size classes
+                           n          l            r             t
+b                                                                 
+[0.0, 10.0)             5621    26754.0     0.000000     55.506596
+[10.0, 50.0)           17673   492711.0     0.000000    430.330056
+[50.0, 100.0)          13909  1013972.0    39.863137   1752.800336
+[100.0, 500.0)         29250  6458389.0   240.437639   5758.447873
+[500.0, 1000000000.0)   7075  7385453.0  1848.135599  28497.800086
+comment share 0.069755318870133 0.15375164877999548 0.6753994643655747

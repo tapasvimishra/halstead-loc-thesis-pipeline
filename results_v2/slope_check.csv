@@ -1,0 +1,15 @@
+quantity,value
+file slope of N on LOC,1.0419918839728488
+file slope of log2(eta) on LOC,0.1720335937559525
+file slope of V on LOC,1.2140254777288015
+application slope of number of files on LOC,0.8867367020636013
+application slope of mean file length on LOC,0.1132632979363994
+application slope of N on LOC,0.9796525953685649
+"median vocabulary, files 1-50 LOC",30.0
+"median tokens per line, files 1-50 LOC",3.575112830431979
+"median vocabulary, files 50-200 LOC",96.0
+"median tokens per line, files 50-200 LOC",4.058537978298116
+"median vocabulary, files 200-1000 LOC",224.0
+"median tokens per line, files 200-1000 LOC",4.204917950266788
+"median vocabulary, files 1000-1e+09 LOC",559.0
+"median tokens per line, files 1000-1e+09 LOC",4.107730566726895

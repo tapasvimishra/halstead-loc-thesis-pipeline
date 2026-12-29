@@ -1,97 +1,26 @@
-# Halstead Volume vs LOC — Empirical Analysis Pipeline
+# Halstead Volume vs LOC: Empirical Analysis Pipeline
 
-**Tapasvi Mishra | Master Thesis 2026 | Schmalkalden University of Applied Sciences**
+**Tapasvi Mishra | Master Thesis | Schmalkalden University of Applied Sciences**
 
-An empirical investigation of the relationship between Halstead Program Volume and Lines of Code in open-source Python projects, analysed at three levels of abstraction: file (class proxy), package, and application.
+Relationship between Halstead Program Volume and Lines of Code in open-source Python projects, measured for applications,
+packages, files, and classes. Volume is counted twice with the same formula: as reported by `radon`, and over all tokens.
 
----
+## Current study (second measurement, December 2026)
 
-## Project Structure
+744 candidates, 734 measured in their state of 5 March 2026, 619 applications with at least 1,000 LOC.
 
-```
-thesis-pipeline/
-├── src/
-│   ├── collect.py      # GitHub API search → candidates.csv
-│   ├── extract.py      # Parallel clone + radon metrics extraction
-│   ├── analyze.py      # Statistical analysis + plots
-│   └── utils.py        # Shared helpers (logging, HTTP, file deletion)
-├── data/
-│   ├── candidates.csv          # filtered repo pool (output of collect)
-│   └── metrics/
-│       ├── file_level_metrics.csv
-│       ├── package_level_metrics.csv
-│       ├── repo_level_metrics.csv
-│       └── clone_failures.csv
-├── results/                    # plots + CSV tables (output of analyze)
-├── logs/                       # per-stage log files
-├── notebooks/
-│   └── exploration.ipynb       # pilot notebook (prototyping only)
-├── config.py                   # all tunable parameters
-├── run.py                      # single CLI entrypoint
-└── requirements.txt
-```
-
----
-
-## Setup
-
-```bash
-pip install -r requirements.txt
-
-# Set your GitHub personal access token
-# PowerShell:
-$env:GITHUB_TOKEN = "ghp_your_token_here"
-```
-
----
-
-## Running the Pipeline
-
-```bash
-# Stage 1 — collect ~1200 candidate repos from GitHub
-python run.py collect
-
-# Stage 2 — clone + compute metrics (parallelized, resume-safe)
-python run.py extract
-
-# Stage 3 — statistical analysis + all plots
-python run.py analyze
-
-# Or run all three stages in sequence:
-python run.py all
-```
-
----
-
-## Key Parameters (`config.py`)
-
-| Parameter | Default | Description |
+| Step | Command | Output |
 |---|---|---|
-| `TARGET_REPOS` | 1000 | How many repos to process in extract |
-| `N_WORKERS` | 4 | Parallel clone workers |
-| `MIN_REPO_LOC` | 3000 | Skip repos smaller than this |
-| `MIN_PYTHON_SHARE` | 0.50 | Repo must be ≥50% Python |
-| `BOOTSTRAP_ITERATIONS` | 5000 | Bootstrap resamples for Pearson CI |
+| 1. Collect (already done, do not repeat: a new search returns other repositories) | `python run.py collect` | `data/candidates.csv` |
+| 2. Measure | `python -u src/extract_v2.py <empty temp folder>` | `data_v2/repo.csv`, `files.csv`, `classes.csv` |
+| 3. Check against an earlier run | `python src/check_repeat.py` | console |
+| 4. Statistics | `python src/analyze_v2.py --count radon` and `--count tokens` | `results_v2/radon`, `results_v2/tokens` |
+| 5. Further results | `src/extra_v2.py`, `src/strata_check.py`, `src/slope_check.py`, `src/examples_v2.py` | `results_v2/` |
+| 6. Figures and tables | `src/figures_v2.py`, `src/figures_extra.py` | `results_v2/figures`, `results_v2/tables` |
 
----
+Step 1 needs a GitHub token in the environment variable `GITHUB_TOKEN`. Never write the token into a file.
 
-## Analysis Levels
+## Old files
 
-| Level | Unit | Thesis term |
-|---|---|---|
-| File | Single `.py` file | Class-level proxy |
-| Package | Top-level directory | Package level |
-| Application | Full repository | Application level |
-
----
-
-## Statistical Outputs
-
-- Descriptive statistics (mean, median, std, min, max) at all three levels
-- Normality tests (Shapiro-Wilk / D'Agostino K²)
-- Pearson r with bootstrap 95% CI
-- Spearman ρ (primary statistic when normality is rejected)
-- Power-law exponent β via log-log OLS
-- Outlier identification + robustness check
-- Vol/LOC ratio distribution analysis
-- All results saved as CSV tables + PNG plots in `results/`
+`src/extract.py`, `src/analyze.py`, `data/metrics/`, and `results/` belong to the first measurement. It had a time limit per
+repository and lost files of large projects. Its numbers are not used in the thesis.
